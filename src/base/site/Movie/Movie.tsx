@@ -1,5 +1,6 @@
 'use client';
 
+import { notFound } from 'next/navigation';
 import { useState } from 'react';
 import { useMovie } from '@/hooks/useMovies';
 import { hexToRgbString } from '@/utils/format';
@@ -18,13 +19,16 @@ export default function Movie({ id }: { id: string }) {
     const [trailerOpen, setTrailerOpen] = useState(false);
 
     if (isPending) return <MovieSkeleton />;
-    if (!movie) return <p className={cls.missing}>Movie not found.</p>;
+    // The site's 404 page, with a way back, instead of a dead-end line
+    if (!movie) notFound();
 
     // The page glow is tinted from the poster color
     const glow = hexToRgbString(movie.tint[0]);
 
     return (
         <div className={cls.page} style={{ '--glow': glow } as React.CSSProperties}>
+            {/* React hoists <title> into <head>; the movie is only known here, after loading */}
+            <title>{`${movie.title} · Ticketember`}</title>
             <div className={cls.glow} />
             <MovieHero movie={movie} onTrailer={() => setTrailerOpen(true)} />
             <Sessions movieId={movie.id} />

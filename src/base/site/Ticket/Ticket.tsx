@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
+import { notFound } from 'next/navigation';
 import { useState } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Skeleton from '@/components/Skeleton/Skeleton';
@@ -25,15 +26,7 @@ export default function Ticket({ id }: { id: string }) {
             </PageContainer>
         );
     }
-    if (!order || order.status !== 'paid') {
-        return (
-            <PageContainer>
-                <p className={cls.missing}>
-                    Ticket not found. <Link href="/my-tickets">My tickets</Link>
-                </p>
-            </PageContainer>
-        );
-    }
+    if (!order || order.status !== 'paid') notFound();
 
     const seat = order.seats[Math.min(index, order.seats.length - 1)];
     const code = `${order.code}-${String(order.seats.indexOf(seat) + 1).padStart(2, '0')}`;

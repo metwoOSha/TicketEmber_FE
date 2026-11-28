@@ -1,5 +1,6 @@
+/* fixed: sized by the viewport, so it never resizes with the page (that counted as layout shift on every navigation) */
 .grain {
-    position: absolute;
+    position: fixed;
     inset: -10%;
     z-index: 1;
     opacity: 0.07;

@@ -41,7 +41,8 @@ const HALLS: Record<string, HallConfig> = {
         aisles: [5, 15],
         premiumLabel: 'Premium',
         big: true,
-        fitZoom: 0.6,
+        // 0.8 keeps seats at 24px, the minimum touch target (WCAG 2.5.8); still fits a laptop screen
+        fitZoom: 0.8,
         kindOf: (i) => (i >= 5 && i <= 10 ? 'premium' : 'standard'),
     },
 };

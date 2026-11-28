@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Notice from '@/components/Notice/Notice';
@@ -36,6 +36,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const [zoom, setZoom] = useState<number | null>(null);
     const [modalClosed, setModalClosed] = useState(false);
     const [liveCount, setLiveCount] = useState(0);
+    const [limitHit, setLimitHit] = useState(false);
     const knownTaken = useRef<Set<string> | null>(null);
 
     const layout = useMemo(() => (map ? getHallLayout(map.hall) : null), [map]);
@@ -54,9 +55,14 @@ export default function Seats({ sessionId }: { sessionId: string }) {
         }
     }, [map]);
 
-    if (isPending || !map || !layout) {
-        return <PageContainer>{isPending ? <SeatsSkeleton /> : <p className={cls.missing}>Session not found.</p>}</PageContainer>;
+    if (isPending) {
+        return (
+            <PageContainer>
+                <SeatsSkeleton />
+            </PageContainer>
+        );
     }
+    if (!map || !layout) notFound();
 
     const kindOf = new Map(layout.rows.flatMap((r) => r.seats).map((s) => [s.id, s.kind]));
     const centsOf = (id: string) => (kindOf.get(id) === 'premium' ? map.premiumCents : map.standardCents);
@@ -84,7 +90,11 @@ export default function Seats({ sessionId }: { sessionId: string }) {
 
     const toggle = (id: string) => {
         createOrder.reset();
-        setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= MAX_SEATS ? s : [...s, id]));
+        const full = !selected.includes(id) && selected.length >= MAX_SEATS;
+        // A 7th seat is not added silently: say why
+        setLimitHit(full);
+        if (full) return;
+        setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
     };
 
     const onContinue = () => {
@@ -125,6 +135,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                             onToggle={toggle}
                         />
                         {conflictMessage && <Notice tone="danger">{conflictMessage} Pick another one.</Notice>}
+                        {limitHit && <Notice tone="warning">You can pick up to {MAX_SEATS} seats in one order.</Notice>}
                         {liveCount > 0 && (
                             <Notice tone="warning">
                                 {liveCount} {liveCount === 1 ? 'seat was' : 'seats were'} just taken by others

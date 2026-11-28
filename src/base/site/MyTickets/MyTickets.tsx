@@ -10,7 +10,7 @@ import type { Order } from '@/types/booking.types';
 import TicketRow from './TicketRow/TicketRow';
 import cls from './MyTickets.module.css';
 
-type Tab = 'upcoming' | 'history';
+export type Tab = 'upcoming' | 'history';
 const TABS: { key: Tab; label: string }[] = [
     { key: 'upcoming', label: 'UPCOMING' },
     { key: 'history', label: 'HISTORY' },
@@ -19,10 +19,15 @@ const TABS: { key: Tab; label: string }[] = [
 /** Upcoming: awaiting payment or paid, and the session has not started. Everything else is history. */
 const isUpcoming = (o: Order) => (o.status === 'pending' || o.status === 'paid') && dayjs(o.startsAt).isAfter(dayjs());
 
-export default function MyTickets() {
+export default function MyTickets({ initialTab }: { initialTab: Tab }) {
     const { data: orders, isPending } = useOrders();
     const cancel = useCancelOrder();
-    const [tab, setTab] = useState<Tab>('upcoming');
+    // The tab is also kept in the URL (without a server round trip), so reload and Back keep it
+    const [tab, setTabState] = useState<Tab>(initialTab);
+    const setTab = (next: Tab) => {
+        setTabState(next);
+        window.history.replaceState(null, '', next === 'history' ? '?tab=history' : window.location.pathname);
+    };
 
     const rows = (orders ?? []).filter((o) => (tab === 'upcoming') === isUpcoming(o));
 

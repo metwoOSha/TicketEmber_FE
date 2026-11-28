@@ -28,8 +28,9 @@
     color: #fff;
 }
 
+/* A day without sessions: dimmer, but still clickable, so it keeps readable contrast */
 .muted {
-    color: var(--color-text-disabled);
+    color: var(--color-text-muted);
 }
 
 .active,

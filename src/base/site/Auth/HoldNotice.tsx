@@ -19,7 +19,9 @@ export default function HoldNotice() {
             <span className={cls.details}>
                 {selection.movieTitle} · {formatDayLabel(day)} · {formatTime(selection.startsAt)} · {selection.seats.join(', ')}
             </span>
-            <span className={cls.hint}>The 15-minute hold starts after you log in.</span>
+            <span className={cls.hint}>
+                After logging in you come back to the seat map. The 15-minute hold starts when you press Continue.
+            </span>
         </div>
     );
 }

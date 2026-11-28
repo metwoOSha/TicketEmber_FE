@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import type { InputHTMLAttributes, Ref } from 'react';
+import { type InputHTMLAttributes, type Ref, useId } from 'react';
 import cls from './Input.module.css';
 
 type Props = {
@@ -8,13 +8,33 @@ type Props = {
     ref?: Ref<HTMLInputElement>;
 } & InputHTMLAttributes<HTMLInputElement>;
 
-/** Underlined field with a caps label. Works with react-hook-form's `register`. */
-export default function Input({ label, error, className, ref, ...rest }: Props) {
+/**
+ * Underlined field with a caps label. Works with react-hook-form's `register`.
+ * The error is the field's description (aria-describedby), not part of its name.
+ */
+export default function Input({ label, error, className, ref, id, ...rest }: Props) {
+    const autoId = useId();
+    const inputId = id ?? autoId;
+    const errorId = `${inputId}-error`;
+
     return (
-        <label className={clsx(cls.field, className)}>
-            <span className={cls.label}>{label}</span>
-            <input ref={ref} className={clsx(cls.input, error && cls.invalid)} aria-invalid={!!error} {...rest} />
-            {error && <span className={cls.error}>{error}</span>}
-        </label>
+        <div className={clsx(cls.field, className)}>
+            <label htmlFor={inputId} className={cls.label}>
+                {label}
+            </label>
+            <input
+                ref={ref}
+                id={inputId}
+                className={clsx(cls.input, error && cls.invalid)}
+                aria-invalid={!!error}
+                aria-describedby={error ? errorId : undefined}
+                {...rest}
+            />
+            {error && (
+                <span id={errorId} className={cls.error}>
+                    {error}
+                </span>
+            )}
+        </div>
     );
 }

@@ -44,11 +44,7 @@ export default function LoginForm() {
                     Forgot password?
                 </NavLink>
             </div>
-            <p className={cls.note}>
-                {hasHold
-                    ? 'After logging in you go straight to checkout and the 15-minute hold starts.'
-                    : 'Demo project. Use any email, payments are fake.'}
-            </p>
+            <p className={cls.note}>Demo project. Use any email, payments are fake.</p>
         </form>
     );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Button from '@/components/Button/Button';
@@ -39,7 +39,7 @@ export default function Checkout({ id }: { id: string }) {
             </PageContainer>
         );
     }
-    if (!order) return <p className={cls.missing}>Order not found.</p>;
+    if (!order) notFound();
 
     const busy = pay.isPending || cancel.isPending;
 

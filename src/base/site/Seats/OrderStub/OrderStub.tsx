@@ -81,11 +81,10 @@ export default function OrderStub({ movieTitle, startsAt, hall, groups, totalCen
                 <Button arrow disabled={empty} loading={loading} onClick={onContinue} className={cls.cta}>
                     {guest ? 'Log in to continue' : 'Continue'}
                 </Button>
-                <p className={cls.note}>Order is created when you continue</p>
                 <p className={cls.note}>
                     {guest
-                        ? `Log in first. Seats are held for ${HOLD_MINUTES} min after that`
-                        : `Seats are held for ${HOLD_MINUTES} min after you continue`}
+                        ? `Log in first, then press Continue. Seats are held for ${HOLD_MINUTES} min from then`
+                        : `The order is created and seats are held for ${HOLD_MINUTES} min when you continue`}
                 </p>
             </div>
         </aside>
