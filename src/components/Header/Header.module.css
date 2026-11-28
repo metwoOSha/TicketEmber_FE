@@ -11,6 +11,16 @@
     pointer-events: none;
 }
 
+/* The bar itself catches the pointer, so posters under it don't react; only the fade below lets it through */
+.header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--header-bar);
+    pointer-events: auto;
+}
+
 .logo,
 .center,
 .account {
@@ -34,8 +44,60 @@
     font-size: 14px;
 }
 
+/* Mobile: logo and account on the first row, search and the links on a second row under them */
 @media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    .center {
+        position: static;
+        order: 1;
+        width: 100%;
+        height: 34px;
+        transform: none;
+        gap: var(--space-5);
+    }
+
     .nav {
-        display: none;
+        gap: var(--space-5);
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+    }
+}
+
+/* Phones: a tighter wordmark and links, so logo + account fit one row and all three links fit the second */
+@media (max-width: 480px) {
+    .brand {
+        font-size: 16px;
+        letter-spacing: 0.12em;
+    }
+
+    .center,
+    .nav {
+        gap: var(--space-4);
+    }
+
+    .nav {
+        font-size: 13px;
+    }
+}
+
+/* Smallest phones (320px) */
+@media (max-width: 359px) {
+    .brand {
+        font-size: 15px;
+        letter-spacing: 0.06em;
+    }
+
+    .center,
+    .nav {
+        gap: var(--space-3);
+    }
+
+    .nav {
+        font-size: 12px;
     }
 }

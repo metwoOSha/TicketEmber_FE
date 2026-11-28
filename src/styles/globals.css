@@ -142,6 +142,8 @@
 
 html {
     -webkit-text-size-adjust: 100%;
+    /* Always reserve the scrollbar's space, so the page doesn't shift when scroll appears or gets locked by a modal */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -207,7 +209,17 @@ svg {
 /* Layout tokens */
 :root {
     --page-padding: clamp(16px, 5vw, 64px);
+    /* The header's solid bar (catches the pointer) and the space pages leave for the whole header */
+    --header-bar: calc(26px * 2 + 42px);
     --header-height: 112px;
+}
+
+@media (max-width: 900px) {
+    :root {
+        /* Second row with search and links */
+        --header-bar: calc(26px * 2 + 42px + 14px + 34px);
+        --header-height: 150px;
+    }
 }
 
 /* Text for screen readers only */

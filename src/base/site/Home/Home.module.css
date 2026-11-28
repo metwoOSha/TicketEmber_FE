@@ -33,12 +33,8 @@
     justify-content: space-between;
     gap: var(--space-5);
     padding: 26px var(--page-padding);
+    /* Whole strip catches the pointer, so posters under it don't react */
     background: linear-gradient(to top, rgb(5 5 7 / 0.9), transparent);
-    pointer-events: none;
-}
-
-.bar > * {
-    pointer-events: auto;
 }
 
 .hint {

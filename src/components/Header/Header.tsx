@@ -14,7 +14,7 @@ export default function Header() {
     return (
         <header className={cls.header}>
             <div className={cls.logo}>
-                <Logo />
+                <Logo className={cls.brand} />
             </div>
             <div className={cls.center}>
                 <SearchBox />

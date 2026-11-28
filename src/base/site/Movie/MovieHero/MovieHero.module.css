@@ -6,7 +6,8 @@
     gap: 96px;
     align-items: start;
     min-height: 780px;
-    padding: 168px var(--page-padding) 0;
+    /* Measured from the header, which is taller on mobile (second row with the links) */
+    padding: calc(var(--header-height) + 56px) var(--page-padding) 0;
 }
 
 .backdrop {
@@ -35,7 +36,7 @@
 .back {
     position: absolute;
     left: var(--page-padding);
-    top: 108px;
+    top: calc(var(--header-height) - 4px);
     display: inline-flex;
     align-items: center;
     gap: 10px;

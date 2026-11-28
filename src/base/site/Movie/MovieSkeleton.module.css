@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: 1fr 340px;
     gap: 96px;
-    padding: 130px var(--page-padding) 0;
+    padding: calc(var(--header-height) + 18px) var(--page-padding) 0;
 }
 
 .text {
