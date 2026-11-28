@@ -136,6 +136,13 @@
     list-style: none;
 }
 
+.scansEmpty {
+    margin: 0;
+    padding: 14px 22px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
 .scans li {
     display: grid;
     grid-template-columns: 48px 1fr auto;

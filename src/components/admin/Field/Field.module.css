@@ -34,10 +34,15 @@
     resize: vertical;
 }
 
-.invalid,
-.invalid:focus {
+.invalid {
     border-color: var(--color-danger);
     box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+/* An invalid field still shows that it has focus: the same 3px ring as valid ones, in red */
+.invalid:focus {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 30%, transparent);
 }
 
 .hint {

@@ -183,16 +183,20 @@ export default function CheckIn() {
                         </Card>
                     )}
                     <Card title="Last scans">
-                        <ol className={cls.scans}>
-                            {(scans ?? []).map((s) => (
-                                <li key={s.at + s.ticketId}>
-                                    <span className={cls.muted}>{formatTime(s.at)}</span>
-                                    <span className={cls.code}>{s.ticketId}</span>
-                                    <Badge tone={SCAN[s.result].tone}>{SCAN[s.result].label}</Badge>
-                                </li>
-                            ))}
-                            {scans?.length === 0 && <li className={cls.muted}>No scans yet in this session.</li>}
-                        </ol>
+                        {scans?.length === 0 ? (
+                            // Outside the list: its rows are a 3-column grid that squeezed this text into 48px
+                            <p className={cls.scansEmpty}>No scans yet in this session.</p>
+                        ) : (
+                            <ol className={cls.scans}>
+                                {(scans ?? []).map((s) => (
+                                    <li key={s.at + s.ticketId}>
+                                        <span className={cls.muted}>{formatTime(s.at)}</span>
+                                        <span className={cls.code}>{s.ticketId}</span>
+                                        <Badge tone={SCAN[s.result].tone}>{SCAN[s.result].label}</Badge>
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
                     </Card>
                 </div>
             </div>

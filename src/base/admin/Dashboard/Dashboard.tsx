@@ -138,7 +138,9 @@ export default function Dashboard() {
                                         <Link href={`/admin/orders?order=${o.id}`} className={cls.code}>
                                             {o.code}
                                         </Link>
-                                        <span className={cls.email}>{o.email}</span>
+                                        <span className={cls.email} title={o.email}>
+                                            {o.email}
+                                        </span>
                                     </span>
                                     <span className={cls.orderSide}>
                                         <span className={cls.total}>{formatMoney(o.totalCents)}</span>
