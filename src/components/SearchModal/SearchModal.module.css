@@ -1,12 +1,27 @@
+/* <dialog> opened with showModal(): reset the browser's dialog box so it covers the screen */
 .overlay {
     position: fixed;
     inset: 0;
-    z-index: 100;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    color: inherit;
+}
+
+.overlay[open] {
     display: flex;
     justify-content: center;
-    padding-top: 130px;
+    padding: 130px 0 0;
     background: rgb(5 5 7 / 0.72);
     backdrop-filter: blur(8px);
+}
+
+/* The overlay paints the dim itself */
+.overlay::backdrop {
+    background: none;
 }
 
 .backdrop {

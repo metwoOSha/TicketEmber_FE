@@ -8,13 +8,21 @@
     border: 0;
     color: inherit;
     inset: 0;
-    z-index: 100;
+}
+
+/* Only once showModal() has opened it, so it never paints in the page flow first */
+.overlay[open] {
     display: grid;
     place-items: center;
     padding: 80px var(--page-padding) var(--space-6);
     background: rgb(3 4 4 / 0.84);
     backdrop-filter: blur(6px);
     animation: fade 0.5s ease-out;
+}
+
+/* The overlay paints the dim itself */
+.overlay::backdrop {
+    background: none;
 }
 
 .backdrop {

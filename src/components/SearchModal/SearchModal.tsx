@@ -2,7 +2,7 @@
 
 import clsx from 'clsx';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Highlight from '@/components/Highlight/Highlight';
 import NavLink from '@/components/NavLink/NavLink';
 import { useSearch } from '@/hooks/useSearch';
@@ -22,11 +22,25 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
     const hasQuery = query.trim().length > 0;
     const nowCount = data?.nowShowing.length ?? 0;
 
+    const ref = useRef<HTMLDialogElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    // showModal() puts the search in the browser's top layer: full screen whatever the header's
+    // transform, focus stays inside, and the page behind can't be clicked or tabbed to
     useEffect(() => {
-        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-        document.addEventListener('keydown', onKey);
-        return () => document.removeEventListener('keydown', onKey);
-    }, [onClose]);
+        const dialog = ref.current;
+        // Unmounting removes the dialog before close() runs, so the browser can't return focus itself
+        const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        dialog?.showModal();
+        // React's autoFocus is not the HTML attribute, so showModal() would focus the backdrop button
+        inputRef.current?.focus();
+        document.body.style.overflow = 'hidden';
+        return () => {
+            dialog?.close();
+            document.body.style.overflow = '';
+            opener?.focus();
+        };
+    }, []);
 
     const open = (hit: SearchHit, comingSoon: boolean) => {
         router.push(comingSoon ? '/coming-soon' : `/movies/${hit.id}`);
@@ -76,9 +90,19 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
         );
 
     return (
-        <div className={cls.overlay}>
+        <dialog
+            ref={ref}
+            className={cls.overlay}
+            aria-label="Search films"
+            onKeyDown={onKeyDown}
+            onCancel={(e) => {
+                // ESC: the parent unmounts us
+                e.preventDefault();
+                onClose();
+            }}
+        >
             <button type="button" className={cls.backdrop} aria-label="Close search" tabIndex={-1} onClick={onClose} />
-            <dialog open className={cls.panel} aria-label="Search films" onKeyDown={onKeyDown}>
+            <div className={cls.panel}>
                 <div className={cls.field}>
                     <svg
                         width="20"
@@ -93,9 +117,8 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
                         <path d="M20 20l-4-4" />
                     </svg>
                     <input
+                        ref={inputRef}
                         className={cls.input}
-                        // oxlint-disable-next-line jsx-a11y/no-autofocus
-                        autoFocus
                         placeholder="Search films"
                         value={query}
                         onChange={(e) => {
@@ -129,11 +152,13 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
                         </>
                     )}
                     <span>Esc close</span>
-                    <span className={cls.count}>
-                        {hits.length} result{hits.length === 1 ? '' : 's'}
-                    </span>
+                    {hasQuery && (
+                        <span className={cls.count}>
+                            {hits.length} result{hits.length === 1 ? '' : 's'}
+                        </span>
+                    )}
                 </div>
-            </dialog>
-        </div>
+            </div>
+        </dialog>
     );
 }
