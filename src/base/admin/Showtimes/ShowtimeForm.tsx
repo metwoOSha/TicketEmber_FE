@@ -196,16 +196,16 @@ export default function ShowtimeForm({ date, dates, movies, halls, showtimes, on
                         ))}
                     </SelectField>
                     <TextField
-                        label="Standard seat, $"
+                        label="Standard seat, ₴"
                         type="number"
-                        step="0.5"
+                        step="10"
                         error={errors.standard?.message}
                         {...register('standard', { valueAsNumber: true })}
                     />
                     <TextField
-                        label="Premium seat, $"
+                        label="Premium seat, ₴"
                         type="number"
-                        step="0.5"
+                        step="10"
                         error={errors.premium?.message}
                         {...register('premium', { valueAsNumber: true })}
                     />

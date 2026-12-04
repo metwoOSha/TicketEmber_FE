@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const minutes = z.number({ error: 'Enter a number' }).int('Whole minutes only').min(1, 'Must be more than 0').max(600, 'Too long');
-const dollars = z.number({ error: 'Enter a price' }).min(1, 'At least $1').max(100, 'At most $100');
+const hryvnias = z.number({ error: 'Enter a price' }).int('Whole hryvnias only').min(10, 'At least ₴10').max(2000, 'At most ₴2,000');
 
 export const AGE_RATINGS = ['0+', '6+', '12+', '16+', '18+'] as const;
 
@@ -19,7 +19,7 @@ export const movieSchema = z.object({
 export type MovieValues = z.infer<typeof movieSchema>;
 
 export const pricesSchema = z
-    .object({ standard: dollars, premium: dollars })
+    .object({ standard: hryvnias, premium: hryvnias })
     .refine((v) => v.premium >= v.standard, { path: ['premium'], message: 'Premium should not be cheaper than standard' });
 export type PricesValues = z.infer<typeof pricesSchema>;
 
@@ -35,5 +35,5 @@ export const showtimeSchema = z
     .and(pricesSchema);
 export type ShowtimeValues = z.infer<typeof showtimeSchema>;
 
-/** Dollars from a form -> cents for the API */
-export const toCents = (dollarsValue: number) => Math.round(dollarsValue * 100);
+/** Hryvnias from a form -> kopecks for the API */
+export const toCents = (hryvnias: number) => Math.round(hryvnias * 100);

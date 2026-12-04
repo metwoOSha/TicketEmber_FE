@@ -3,7 +3,7 @@ import { CINEMA_TZ } from '@/utils/format';
 import { getNextDays, toStartsAt } from '@/utils/days';
 import dayjs from 'dayjs';
 
-// Temporary data until the backend is connected. Prices are USD cents.
+// Temporary data until the backend is connected. Prices are kopecks (1/100 of a hryvnia).
 const MOVIES: (Movie & { times: [time: string, format: Session['format'], language: string, hall: string][] })[] = [
     {
         id: 'matrix',
@@ -71,7 +71,7 @@ const MOVIES: (Movie & { times: [time: string, format: Session['format'], langua
 ];
 
 const HALLS = { 'Small Hall': 120, 'Big Hall': 180, 'IMAX Hall': 300 } as const;
-const PRICE: Record<Session['format'], [number, number]> = { '2D': [800, 1200], '3D': [1000, 1400], IMAX: [1200, 1600] };
+const PRICE: Record<Session['format'], [number, number]> = { '2D': [15000, 22000], '3D': [19000, 25000], IMAX: [22000, 28000] };
 
 function makeSession(
     movie: Movie,
