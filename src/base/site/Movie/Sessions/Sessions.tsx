@@ -49,8 +49,8 @@ export default function Sessions({ movieId }: { movieId: string }) {
                 ))}
                 {dayList.length === 0 && (
                     <div className={cls.empty}>
-                        <span className={cls.emptyTitle}>No sessions on this day</span>
-                        <span>Pick another date, or jump to the next day with sessions.</span>
+                        <span className={cls.emptyTitle}>No showtimes on this day</span>
+                        <span>Pick another date, or jump to the next day with showtimes.</span>
                         {nextDay && (
                             <button type="button" className={cls.jump} onClick={() => setDay(nextDay)}>
                                 Next available: {formatDayLabel(nextDay)} →

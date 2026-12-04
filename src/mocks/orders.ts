@@ -69,7 +69,7 @@ function expireIfNeeded(order: Order) {
 
 export function createMockOrder(sessionId: string, seats: string[]): Order {
     const map = getMockSeatMap(sessionId);
-    if (!map) throw new ApiError(404, 'Session not found');
+    if (!map) throw new ApiError(404, 'Showtime not found');
 
     const conflict = seats.find((id) => map.taken.includes(id));
     if (conflict) throw new ApiError(409, `Seat ${conflict} was just booked by someone else.`, { seat: conflict });

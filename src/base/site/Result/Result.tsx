@@ -25,8 +25,8 @@ const VARIANTS = {
     },
     expired: {
         kicker: 'ORDER EXPIRED',
-        word: 'Too late.',
-        text: 'The 15 minutes are over and the seats were released. You can pick seats again if they are still free.',
+        word: 'Time ran out.',
+        text: "The 15 minutes are over and the seats were released. You can pick seats again if they're still free.",
         glow: 'rgb(230 160 60 / 0.4)',
         accent: 'var(--color-warning)',
         cta: 'Choose seats again',

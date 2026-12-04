@@ -21,7 +21,7 @@ export default function Home() {
                 ))}
                 {isPending && <p className={cls.state}>Loading…</p>}
                 {isError && <p className={cls.state}>Could not load movies.</p>}
-                {movies?.length === 0 && <p className={cls.state}>No sessions on this day.</p>}
+                {movies?.length === 0 && <p className={cls.state}>No showtimes on this day.</p>}
             </div>
             <div className={cls.bar}>
                 <DayPicker days={DAYS} value={day} onChange={setDay} />

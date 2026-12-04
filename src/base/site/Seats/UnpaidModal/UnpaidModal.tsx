@@ -14,7 +14,7 @@ export default function UnpaidModal({ order, cancelling, onCancel, onClose }: Pr
     const { clock } = useCountdown(order.expiresAt);
 
     return (
-        <Modal label="Unpaid order" onClose={onClose}>
+        <Modal label="Awaiting payment" onClose={onClose}>
             <div className={cls.card}>
                 <span className={cls.eyebrow}>UNPAID ORDER</span>
                 <h2 className={cls.title}>You already have an unpaid order</h2>
