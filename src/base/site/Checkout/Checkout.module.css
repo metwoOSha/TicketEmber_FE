@@ -27,7 +27,7 @@
     margin-top: var(--space-4);
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: 64px;
+    font-size: 60px;
     line-height: 1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
@@ -84,14 +84,14 @@
     padding: var(--space-3) 0 28px;
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 64px;
+    font-size: 60px;
     line-height: 1;
 }
 
 .pay {
     justify-content: space-between;
     padding: 20px 28px;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .links {

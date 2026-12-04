@@ -28,7 +28,7 @@
     margin-bottom: var(--space-2);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(64px, 12vw, 150px);
+    font-size: clamp(64px, 12vw, 124px);
     line-height: 1;
     letter-spacing: -0.045em;
 }

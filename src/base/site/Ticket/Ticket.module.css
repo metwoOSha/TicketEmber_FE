@@ -136,7 +136,7 @@
 }
 
 .factValue {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 400;
 }
 
@@ -156,7 +156,7 @@
 
 .qr {
     padding: 14px;
-    border-radius: 10px;
+    border-radius: var(--radius-card);
     background: #f4f1ea;
     line-height: 0;
 }

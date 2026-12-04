@@ -4,7 +4,7 @@
     display: flex;
     min-height: 170px;
     margin-top: var(--space-4);
-    border-radius: 6px;
+    border-radius: var(--radius-button);
     background: var(--color-surface);
     overflow: hidden;
     animation: rise 0.7s var(--ease-out) both;
@@ -56,7 +56,7 @@
 .title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 38px;
+    font-size: 40px;
     line-height: 1;
     letter-spacing: -0.02em;
 }
@@ -86,7 +86,7 @@
 }
 
 .factValue {
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1;
     font-weight: 500;
 }

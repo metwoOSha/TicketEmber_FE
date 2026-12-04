@@ -2,7 +2,7 @@
     margin-bottom: var(--space-6);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(44px, 6vw, 72px);
+    font-size: clamp(44px, 6vw, 76px);
     line-height: 0.95;
     letter-spacing: -0.03em;
 }
@@ -52,7 +52,7 @@
 .moreTitle {
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: 30px;
+    font-size: 28px;
     line-height: 1;
 }
 

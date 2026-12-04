@@ -69,7 +69,7 @@
 .title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(56px, 9vw, 132px);
+    font-size: clamp(56px, 9vw, 124px);
     line-height: 0.88;
     letter-spacing: -0.045em;
 }

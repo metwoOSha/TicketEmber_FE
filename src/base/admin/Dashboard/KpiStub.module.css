@@ -35,7 +35,7 @@
 
 .value {
     font-family: var(--font-heading);
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -63,7 +63,7 @@
 }
 
 .value.warn {
-    font-size: 42px;
+    font-size: 40px;
 }
 
 @media (max-width: 900px) {

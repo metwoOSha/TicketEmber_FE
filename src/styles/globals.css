@@ -35,7 +35,7 @@
     --font-body: var(--font-body-face), system-ui, sans-serif;
     --font-weight-body: 300;
 
-    /* Type scale (min 11px for caps labels, body >= 13px) */
+    /* Type scale: 11 12 13 14 15 16 18 22 28 32 40 48 60 76 96 124. Min 11px for caps labels, body >= 13px */
     --text-label: 11px;
     --text-small: 13px;
     --text-body: 15px;
@@ -54,6 +54,7 @@
     --radius-chip: 4px;
     --radius-button: 6px;
     --radius-seat: 5px;
+    --radius-card: 10px;
     --radius-pill: 999px;
 
     /* Motion */

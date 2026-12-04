@@ -5,7 +5,7 @@
     width: 480px;
     max-width: 100%;
     height: 640px;
-    border-radius: 6px;
+    border-radius: var(--radius-button);
     background: linear-gradient(165deg, #2b2466, #17143a 70%);
     mask-image:
         radial-gradient(circle 16px at 0 var(--perf), transparent 98%, #000),
@@ -67,7 +67,7 @@
     margin-top: 6px;
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: 36px;
+    font-size: 40px;
     line-height: 1;
 }
 

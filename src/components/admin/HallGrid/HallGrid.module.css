@@ -57,7 +57,7 @@
     border-radius: 7px 7px 4px 4px;
     background: var(--color-seat);
     color: var(--color-text-secondary);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 button.seat {

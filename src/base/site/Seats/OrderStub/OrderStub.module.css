@@ -7,7 +7,7 @@
     position: relative;
     overflow: hidden;
     padding: 26px 24px 20px;
-    border-radius: 8px 8px 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     background: linear-gradient(160deg, #3a2f94 0%, #1d1745 55%, #14112b 100%);
 }
 
@@ -32,7 +32,7 @@
     margin-top: var(--space-3);
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: 26px;
+    font-size: 28px;
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-text-secondary);
@@ -127,7 +127,7 @@
 
 .bottom {
     padding: 20px 24px 24px;
-    border-radius: 0 0 8px 8px;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
     background: #14112b;
 }
 
