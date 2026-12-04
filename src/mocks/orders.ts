@@ -113,11 +113,10 @@ export function getMockOrders(): Order[] {
     return [...orders.values(), ...SEED].map(expireIfNeeded).sort((a, b) => b.startsAt.localeCompare(a.startsAt));
 }
 
-export function payMockOrder(id: string, fail: boolean): PayResult {
+export function payMockOrder(id: string): PayResult {
     const order = getMockOrder(id);
     if (!order) throw new ApiError(404, 'Order not found');
     if (order.status === 'expired') return { status: 'expired', order };
-    if (fail) return { status: 'declined', order };
     order.status = 'paid';
     return { status: 'paid', order };
 }

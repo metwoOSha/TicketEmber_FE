@@ -33,11 +33,11 @@ export function usePayOrder() {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: payOrder,
-        onSuccess: (result, { id }) => {
+        onSuccess: (_result, { id }) => {
             void queryClient.invalidateQueries({ queryKey: ['order', id] });
             void queryClient.invalidateQueries({ queryKey: ['unpaid-order'] });
             void queryClient.invalidateQueries({ queryKey: ['orders'] });
-            router.push(`/result/${id}?status=${result.status}`);
+            router.push(`/result/${id}`);
         },
     });
 }

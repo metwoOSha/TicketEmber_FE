@@ -10,11 +10,8 @@ import { formatMoney, formatDay, formatTime } from '@/utils/format';
 import { formatSeats } from '@/utils/hall';
 import Result, { type ResultStatus } from './Result';
 
-/**
- * The variant comes from the order itself, so a link to this page always tells the truth.
- * ?status=declined is the only thing taken from the URL: a declined payment leaves the order pending.
- */
-export default function ResultContainer({ id, status }: { id: string; status: string | undefined }) {
+/** The variant comes from the order itself, so a link to this page always tells the truth. */
+export default function ResultContainer({ id }: { id: string }) {
     const router = useRouter();
     const { data: order, isPending } = useOrder(id);
 
@@ -24,11 +21,9 @@ export default function ResultContainer({ id, status }: { id: string; status: st
           ? 'paid'
           : order.status === 'expired' || (order.status === 'pending' && dayjs(order.expiresAt).isBefore(dayjs()))
             ? 'expired'
-            : order.status === 'pending' && status === 'declined'
-              ? 'declined'
-              : null;
+            : null;
 
-    // A pending order without a failed payment belongs on checkout, a cancelled one in the list
+    // A pending order belongs on checkout, a cancelled one in the list
     useEffect(() => {
         if (!order || variant) return;
         router.replace(order.status === 'cancelled' ? '/my-tickets' : `/checkout/${id}`);

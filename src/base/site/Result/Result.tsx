@@ -2,7 +2,7 @@ import Button from '@/components/Button/Button';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import cls from './Result.module.css';
 
-export type ResultStatus = 'paid' | 'declined' | 'expired';
+export type ResultStatus = 'paid' | 'expired';
 
 type Props = { status: ResultStatus; orderId: string; sessionId?: string; summary?: string };
 
@@ -15,14 +15,6 @@ const VARIANTS = {
         accent: 'var(--color-success)',
         cta: 'View tickets',
     },
-    declined: {
-        kicker: 'PAYMENT FAILED',
-        word: 'Declined.',
-        text: 'The payment did not go through. Your seats are still held, so you can try again before the timer ends.',
-        glow: 'rgb(220 70 70 / 0.4)',
-        accent: 'var(--color-danger)',
-        cta: 'Try again',
-    },
     expired: {
         kicker: 'ORDER EXPIRED',
         word: 'Time ran out.',
@@ -33,17 +25,10 @@ const VARIANTS = {
     },
 } as const;
 
-/** Outcome of a payment: paid, declined or expired. */
+/** Outcome of a payment: paid or expired. */
 export default function Result({ status, orderId, sessionId, summary }: Props) {
     const v = VARIANTS[status];
-    const href =
-        status === 'paid'
-            ? `/tickets/${orderId}`
-            : status === 'declined'
-              ? `/checkout/${orderId}`
-              : sessionId
-                ? `/seats/${sessionId}`
-                : '/';
+    const href = status === 'paid' ? `/tickets/${orderId}` : sessionId ? `/seats/${sessionId}` : '/';
 
     return (
         <PageContainer>

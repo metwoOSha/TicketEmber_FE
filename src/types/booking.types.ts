@@ -51,4 +51,4 @@ export type Order = {
     tintColor: string;
 };
 
-export type PayResult = { status: 'paid' | 'declined' | 'expired'; order: Order };
+export type PayResult = { status: 'paid' | 'expired'; order: Order };

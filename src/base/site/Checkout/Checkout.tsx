@@ -24,8 +24,8 @@ export default function Checkout({ id }: { id: string }) {
     // Done, expired or cancelled orders do not belong here
     useEffect(() => {
         if (!order) return;
-        if (order.status === 'paid') router.replace(`/result/${id}?status=paid`);
-        else if (order.status === 'expired' || (order.status === 'pending' && expired)) router.replace(`/result/${id}?status=expired`);
+        if (order.status === 'paid' || order.status === 'expired' || (order.status === 'pending' && expired))
+            router.replace(`/result/${id}`);
         else if (order.status === 'cancelled') router.replace('/my-tickets');
     }, [order, expired, id, router]);
 
@@ -63,13 +63,13 @@ export default function Checkout({ id }: { id: string }) {
                     </div>
                     <p className={cls.text}>After that the order expires and the seats are released.</p>
 
-                    <span className={cls.label + ' ' + cls.gap}>PAY WITH</span>
+                    <span className={cls.label + ' ' + cls.gap}>PAYMENT</span>
                     <div className={cls.method}>
                         <span className={cls.methodName}>
                             <i className={cls.dot} />
-                            Test card •••• 4242
+                            On the FakePay demo page
                         </span>
-                        <span className={cls.demo}>Demo</span>
+                        <span className={cls.demo}>No real money</span>
                     </div>
                     <p className={cls.text}>Tickets will be sent to {order.email}</p>
 
@@ -77,7 +77,7 @@ export default function Checkout({ id }: { id: string }) {
                     <div className={cls.total}>{formatMoney(order.totalCents)}</div>
 
                     <Button arrow loading={pay.isPending} disabled={busy} className={cls.pay} onClick={() => pay.mutate({ id })}>
-                        Pay now
+                        Continue to payment
                     </Button>
 
                     <div className={cls.links}>
@@ -89,11 +89,8 @@ export default function Checkout({ id }: { id: string }) {
                         >
                             Cancel order
                         </button>
-                        <button type="button" className={cls.link} disabled={busy} onClick={() => pay.mutate({ id, simulateFail: true })}>
-                            Simulate failed payment
-                        </button>
                     </div>
-                    <p className={cls.hint}>Test payment only. No real money is charged.</p>
+                    <p className={cls.hint}>Demo project: payments are fake, no real money.</p>
                 </div>
             </div>
         </PageContainer>

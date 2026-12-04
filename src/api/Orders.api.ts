@@ -24,9 +24,9 @@ export async function getUnpaidOrder(): Promise<Order | null> {
     return getMockUnpaidOrder();
 }
 
-export async function payOrder(input: { id: string; simulateFail?: boolean }): Promise<PayResult> {
+export async function payOrder(input: { id: string }): Promise<PayResult> {
     await mockDelay(900);
-    return payMockOrder(input.id, !!input.simulateFail);
+    return payMockOrder(input.id);
 }
 
 export async function cancelOrder(id: string): Promise<Order> {
