@@ -250,10 +250,7 @@ const imax1930 = showtimes.find((s) => s.id === 'matrix-imax-0-1930')!;
 imax1930.held = ['C5', 'C6'];
 
 const orders: AdminOrder[] = [
-    order('94DC0B8C', 'dmytro@example.com', 'matrix-imax-0-1930', ['C5', 'C6'], 'pending', -3, [
-        [-3, 'Order created, seats held'],
-        [-2, 'Payment declined: test card'],
-    ]),
+    order('94DC0B8C', 'dmytro@example.com', 'matrix-imax-0-1930', ['C5', 'C6'], 'pending', -3, [[-3, 'Order created, seats held']]),
     order('7C21A0F4', 'olena.k@gmail.com', 'interstellar-small-0-1715', ['D4', 'D5', 'D6'], 'paid', -186, [
         [-186, 'Order created, seats held'],
         [-184, 'Paid'],
@@ -329,7 +326,7 @@ function order(
         totalCents,
         createdAt: createdAt.toISOString(),
         expiresAt: createdAt.add(15, 'minute').toISOString(),
-        payment: status === 'paid' ? 'Test card •••• 4242' : status === 'cancelled' ? 'Refunded' : 'Not paid',
+        payment: status === 'paid' ? 'Card •••• 4242 (FakePay)' : status === 'cancelled' ? 'Refunded' : 'Awaiting payment',
         events: events.map(([min, text]) => ({ at: dayjs().add(min, 'minute').toISOString(), text })),
     };
 }
@@ -367,10 +364,10 @@ export function mockDashboard(period: Period): DashboardData {
         ...(pending.length
             ? [
                   {
-                      id: 'declined',
-                      level: 'problem' as const,
-                      title: 'Payment declined',
-                      text: `Order ${pending[0].code}. The seats stay held until its timer ends.`,
+                      id: 'expiring',
+                      level: 'warning' as const,
+                      title: `${pending.length} ${pending.length === 1 ? 'order is' : 'orders are'} about to expire`,
+                      text: `Order ${pending[0].code} has ${Math.max(0, dayjs(pending[0].expiresAt).diff(dayjs(), 'minute'))} minutes left to pay. Its seats stay held until then.`,
                       cta: 'Open order',
                       href: `/admin/orders?order=${pending[0].id}`,
                   },
