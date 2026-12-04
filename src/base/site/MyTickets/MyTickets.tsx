@@ -58,7 +58,9 @@ export default function MyTickets({ initialTab }: { initialTab: Tab }) {
                     onCancel={cancel.mutate}
                 />
             ))}
-            {!isPending && rows.length === 0 && <div className={cls.empty}>Nothing here yet.</div>}
+            {!isPending && rows.length === 0 && (
+                <div className={cls.empty}>No tickets yet. Pick a film and your tickets will show up here.</div>
+            )}
 
             <div className={cls.more}>
                 <div>

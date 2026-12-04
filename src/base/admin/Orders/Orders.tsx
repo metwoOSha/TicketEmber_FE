@@ -87,7 +87,7 @@ export default function Orders() {
                 <Card aria-label="Orders">
                     {isError && (
                         <div className={cls.error}>
-                            <Notice tone="danger">Can&apos;t load orders. The server did not answer. Nothing was changed.</Notice>
+                            <Notice tone="danger">Can&apos;t load orders. The server didn&apos;t answer. Nothing was changed.</Notice>
                             <Button variant="ghost" size="md" loading={isFetching} onClick={() => void refetch()}>
                                 <Icon name="refresh" size={16} />
                                 Try again

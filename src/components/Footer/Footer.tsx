@@ -26,7 +26,9 @@ export default function Footer() {
             <div className={cls.grid}>
                 <div className={cls.about}>
                     <Logo />
-                    <span className={cls.text}>Book cinema seats in a couple of clicks. Demo project: payments are fake.</span>
+                    <span className={cls.text}>
+                        Book cinema seats in a couple of clicks. Demo project: payments are fake, no real money.
+                    </span>
                 </div>
                 {COLUMNS.map((col) => (
                     <div key={col.title} className={cls.col}>

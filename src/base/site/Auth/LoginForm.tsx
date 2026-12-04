@@ -44,7 +44,7 @@ export default function LoginForm() {
                     Forgot password?
                 </NavLink>
             </div>
-            <p className={cls.note}>Demo project. Use any email, payments are fake.</p>
+            <p className={cls.note}>Demo project: payments are fake, no real money. Use any email.</p>
         </form>
     );
 }

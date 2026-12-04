@@ -16,7 +16,7 @@ export default function TrailerModal({ movie, onClose }: Props) {
                         allowFullScreen
                     />
                 ) : (
-                    <p className={cls.none}>Trailer is not available yet.</p>
+                    <p className={cls.none}>Trailer isn&apos;t available yet.</p>
                 )}
             </div>
         </Modal>

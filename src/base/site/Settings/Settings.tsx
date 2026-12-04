@@ -53,7 +53,7 @@ export default function Settings() {
                         <Button variant="ghost" loading={logout.isPending} onClick={() => logout.mutate()}>
                             Log out
                         </Button>
-                        <span className={cls.note}>You will stay logged in on other devices.</span>
+                        <span className={cls.note}>You&apos;ll stay logged in on other devices.</span>
                     </div>
                 </div>
             </div>

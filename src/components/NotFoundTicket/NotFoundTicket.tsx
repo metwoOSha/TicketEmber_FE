@@ -8,8 +8,8 @@ export default function NotFoundTicket() {
             <title>Not found · Ticketember</title>
             <StatusTicket
                 code="404"
-                title="This seat does not exist"
-                text="The page you are looking for was moved or never existed. Let us get you back to a film."
+                title="This seat doesn't exist"
+                text="The page you are looking for was moved or never existed. Let's get you back to a film."
                 footer="ROW ? · SEAT ?"
                 action={{ label: 'Now showing', href: '/' }}
                 secondary={<Link href="/my-tickets">My tickets</Link>}

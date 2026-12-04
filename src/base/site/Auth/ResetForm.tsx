@@ -22,7 +22,7 @@ export default function ResetForm({ token }: { token: string }) {
 
     return (
         <form className={cls.form} onSubmit={handleSubmit((values) => mutate({ ...values, token }))} noValidate>
-            <AuthHeading title="Set a new password" lead="At least 8 characters. You will be logged in after saving." />
+            <AuthHeading title="Set a new password" lead="At least 8 characters. You'll be logged in after saving." />
             <Input
                 label="NEW PASSWORD"
                 type="password"
