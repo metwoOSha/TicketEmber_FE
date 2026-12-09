@@ -10,7 +10,7 @@ react-hook-form + zod, dayjs. ESLint + Prettier, Husky + lint-staged. Node 22. n
 
 ## Scripts
 
-`npm run dev` (port 3001) · `build` · `start` · `lint` · `typecheck` · `format`
+`npm run dev` (port 3000) · `build` · `start` · `lint` · `typecheck` · `format`
 
 ## Env
 
