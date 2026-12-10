@@ -13,11 +13,9 @@ export default function Settings() {
     const { data: orders } = useOrders();
     const logout = useLogout();
 
-    // TODO: values come from /users/me; edit and change-password forms are added with the backend.
     const fields = [
-        { label: 'NAME', value: user?.name ?? 'Dmytro', action: 'Edit' },
-        { label: 'EMAIL', value: user?.email ?? 'dmytro@example.com', action: 'Edit' },
-        { label: 'PASSWORD', value: '••••••••••', action: 'Change password' },
+        { label: 'NAME', value: user?.name ?? '' },
+        { label: 'EMAIL', value: user?.email ?? '' },
     ];
 
     return (
@@ -28,12 +26,11 @@ export default function Settings() {
                     <Link href="/my-tickets" className={cls.item}>
                         My tickets
                     </Link>
-                    <span className={cls.item}>Security</span>
                 </nav>
 
                 <div className={cls.content}>
                     <h1 className={cls.title}>Profile</h1>
-                    <p className={cls.meta}>Member since Oct 2026 · {orders?.length ?? 0} orders</p>
+                    <p className={cls.meta}>{orders?.length ?? 0} orders</p>
 
                     <div className={cls.list}>
                         {fields.map((f) => (
@@ -42,9 +39,6 @@ export default function Settings() {
                                     <span className={cls.label}>{f.label}</span>
                                     <span className={cls.value}>{f.value}</span>
                                 </div>
-                                <button type="button" className={cls.edit}>
-                                    {f.action}
-                                </button>
                             </div>
                         ))}
                     </div>
