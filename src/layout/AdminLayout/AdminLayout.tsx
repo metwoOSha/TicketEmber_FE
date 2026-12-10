@@ -46,7 +46,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     };
 
     const unpaid = dashboard?.awaitingPayment ?? 0;
-    const name = user?.name ?? 'Dmytro';
+    const name = user?.name ?? '';
 
     return (
         <div data-theme="admin" data-mode={mode} className={cls.layout}>
