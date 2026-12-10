@@ -92,7 +92,6 @@ export default function Ticket({ id }: { id: string }) {
                 </div>
 
                 <div className={cls.actions}>
-                    {/* TODO: PDF download comes from the backend */}
                     <button type="button" className={cls.primary} onClick={() => window.print()}>
                         Download PDF
                     </button>
