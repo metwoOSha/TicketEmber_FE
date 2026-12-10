@@ -29,8 +29,10 @@ export default function Ticket({ id }: { id: string }) {
     if (!order || order.status !== 'paid') notFound();
 
     const seat = order.seats[Math.min(index, order.seats.length - 1)];
-    const code = `${order.code}-${String(order.seats.indexOf(seat) + 1).padStart(2, '0')}`;
-    const used = !!order.usedAt;
+    const ticket = order.tickets.find((t) => t.seat === seat);
+    const code = ticket?.code ?? `${order.code}-${String(order.seats.indexOf(seat) + 1).padStart(2, '0')}`;
+    const usedAt = ticket?.usedAt ?? null;
+    const used = !!usedAt;
     const row = seat[0];
     const num = seat.slice(1);
 
@@ -83,7 +85,7 @@ export default function Ticket({ id }: { id: string }) {
                             <span className={cls.idLabel}>TICKET ID</span>
                             <span className={cls.id}>{code}</span>
                             <span className={clsx(cls.help, used && cls.helpUsed)}>
-                                {used ? `✓ Already scanned · ${dayjs(order.usedAt).format('D MMM HH:mm')}` : 'Scan at the entrance'}
+                                {used ? `✓ Already scanned · ${dayjs(usedAt).format('D MMM HH:mm')}` : 'Scan at the entrance'}
                             </span>
                         </div>
                     </div>
