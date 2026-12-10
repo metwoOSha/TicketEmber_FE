@@ -5,6 +5,7 @@ import Button from '@/components/Button/Button';
 import DayPicker from '@/components/DayPicker/DayPicker';
 import { useMovies } from '@/hooks/useMovies';
 import { formatDayLabel, getNextDays } from '@/utils/days';
+import HomeSkeleton from './HomeSkeleton';
 import MovieColumn from './MovieColumn/MovieColumn';
 import cls from './Home.module.css';
 
@@ -17,7 +18,9 @@ export default function Home() {
 
     return (
         <div className={cls.home}>
-            {hasMovies ? (
+            {isPending ? (
+                <HomeSkeleton />
+            ) : hasMovies ? (
                 <div className={cls.row}>
                     {movies.map((movie, i) => (
                         <MovieColumn key={movie.id} movie={movie} index={i} />
@@ -25,7 +28,6 @@ export default function Home() {
                 </div>
             ) : (
                 <div className={cls.empty}>
-                    {isPending && <p className={cls.text}>Loading…</p>}
                     {isError && <p className={cls.text}>Could not load movies. Try again in a minute.</p>}
                     {movies?.length === 0 && (
                         <>
