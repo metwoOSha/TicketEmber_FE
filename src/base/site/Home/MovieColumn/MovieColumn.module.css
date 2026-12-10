@@ -102,12 +102,16 @@
     max-height: 260px;
     opacity: 1;
     transform: none;
+    transition:
+        max-height 0.7s 0.25s var(--ease-out),
+        opacity 0.5s 0.35s,
+        transform 0.6s 0.25s var(--ease-out);
 }
 
 .sessions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 22px 30px;
 }
 
 .session {
@@ -209,5 +213,9 @@
         max-height: none;
         opacity: 1;
         transform: none;
+    }
+
+    .sessions {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
 }
