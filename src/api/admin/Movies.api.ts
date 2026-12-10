@@ -1,32 +1,45 @@
-import { mockDelay } from '@/api/mock-delay';
-import { mockArchiveMovie, mockImportMovie, mockMovie, mockMovies, mockSaveMovie, mockTmdbSearch } from '@/mocks/admin';
-import type { MovieInput } from '@/types/admin.types';
+import { ApiError, get, post, put } from '@/api/http';
+import { toMovie, type MovieResponse } from '@/api/admin/ids';
+import type { MovieInput, TmdbResult } from '@/types/admin.types';
 
-// Admin API (all routes need the admin role). TODO: backend is not connected yet; comments name the real calls.
+function toBody({ genres, ...input }: MovieInput) {
+    return {
+        ...input,
+        genres: genres
+            .split(',')
+            .map((genre) => genre.trim())
+            .filter(Boolean),
+    };
+}
 
-// Movies: get('/admin/movies'), get(`/admin/movies/${id}`), put/post('/admin/movies'), post(`/admin/movies/${id}/archive`),
-// get('/admin/tmdb/search?q='), post('/admin/movies/import', { tmdbId })
 export async function getMovies() {
-    await mockDelay();
-    return mockMovies();
+    return (await get<MovieResponse[]>('/admin/movies')).map(toMovie);
 }
+
 export async function getMovie(movieId: string) {
-    await mockDelay();
-    return mockMovie(movieId);
+    try {
+        return toMovie(await get<MovieResponse>(`/admin/movies/${movieId}`));
+    } catch (error) {
+        if (error instanceof ApiError && (error.status === 404 || error.status === 400)) return null;
+        throw error;
+    }
 }
+
 export async function saveMovie({ movieId, input }: { movieId: string | null; input: MovieInput }) {
-    await mockDelay(600);
-    return mockSaveMovie(movieId, input);
+    const saved = movieId
+        ? await put<MovieResponse>(`/admin/movies/${movieId}`, toBody(input))
+        : await post<MovieResponse>('/admin/movies', toBody(input));
+    return toMovie(saved);
 }
+
 export async function archiveMovie(movieId: string) {
-    await mockDelay(600);
-    return mockArchiveMovie(movieId);
+    return toMovie(await post<MovieResponse>(`/admin/movies/${movieId}/archive`));
 }
+
 export async function searchTmdb(query: string) {
-    await mockDelay(300);
-    return mockTmdbSearch(query);
+    return get<TmdbResult[]>(`/admin/tmdb/search?q=${encodeURIComponent(query)}`);
 }
+
 export async function importMovie(tmdbId: number) {
-    await mockDelay(800);
-    return mockImportMovie(tmdbId);
+    return toMovie(await post<MovieResponse>('/admin/movies/import', { tmdbId }));
 }
