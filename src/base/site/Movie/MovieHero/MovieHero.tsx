@@ -28,29 +28,49 @@ export default function MovieHero({ movie, onTrailer }: Props) {
                 <h1 className={cls.title}>{movie.title}</h1>
                 <div className={cls.meta}>
                     <span>{formatDuration(movie.durationMin)}</span>
-                    <i>·</i>
-                    <span>{movie.year}</span>
-                    <i>·</i>
-                    <Chip>{movie.ageRating}</Chip>
-                    <i>·</i>
-                    <span>{movie.genres.join(', ')}</span>
-                    <i>·</i>
-                    <span className={cls.rating}>★ TMDB {movie.rating.toFixed(1)}</span>
+                    {movie.year && (
+                        <>
+                            <i>·</i>
+                            <span>{movie.year}</span>
+                        </>
+                    )}
+                    {movie.ageRating && (
+                        <>
+                            <i>·</i>
+                            <Chip>{movie.ageRating}</Chip>
+                        </>
+                    )}
+                    {movie.genres.length > 0 && (
+                        <>
+                            <i>·</i>
+                            <span>{movie.genres.join(', ')}</span>
+                        </>
+                    )}
+                    {movie.rating !== null && (
+                        <>
+                            <i>·</i>
+                            <span className={cls.rating}>★ TMDB {movie.rating.toFixed(1)}</span>
+                        </>
+                    )}
                 </div>
                 <div className={cls.facts}>
-                    <div>
-                        <div className={cls.factLabel}>DIRECTOR</div>
-                        <div className={cls.factValue}>{movie.director}</div>
-                    </div>
+                    {movie.director && (
+                        <div>
+                            <div className={cls.factLabel}>DIRECTOR</div>
+                            <div className={cls.factValue}>{movie.director}</div>
+                        </div>
+                    )}
                     <div>
                         <div className={cls.factLabel}>ORIGINAL LANGUAGE</div>
                         <div className={cls.factValue}>{movie.originalLanguage}</div>
                     </div>
                 </div>
-                <p className={cls.overview}>{movie.overview}</p>
-                <button type="button" className={cls.trailer} onClick={onTrailer}>
-                    <span className={cls.play}>▶</span>WATCH TRAILER
-                </button>
+                {movie.overview && <p className={cls.overview}>{movie.overview}</p>}
+                {movie.trailerKey && (
+                    <button type="button" className={cls.trailer} onClick={onTrailer}>
+                        <span className={cls.play}>▶</span>WATCH TRAILER
+                    </button>
+                )}
             </div>
             <div
                 className={cls.poster}

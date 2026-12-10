@@ -19,7 +19,7 @@ export type Movie = {
     title: string;
     genres: string[];
     durationMin: number;
-    rating: number;
+    rating: number | null;
     /** TMDB poster_path; null -> gradient only */
     posterPath: string | null;
     /** Two tint colors used behind the poster */
@@ -31,11 +31,11 @@ export type MovieWithSessions = Movie & { sessions: Session[] };
 export type CastMember = { name: string; role: string; profilePath: string | null };
 
 export type MovieDetails = Movie & {
-    year: number;
-    ageRating: string;
-    director: string;
+    year: number | null;
+    ageRating: string | null;
+    director: string | null;
     originalLanguage: string;
-    overview: string;
+    overview: string | null;
     backdropPath: string | null;
     trailerKey: string | null;
     cast: CastMember[];

@@ -29,7 +29,7 @@ export default function MovieColumn({ movie, index }: Props) {
                 <div className={cls.meta}>
                     {movie.genres.join(' · ')} · {formatDuration(movie.durationMin)}
                 </div>
-                <div className={cls.rating}>★ {movie.rating.toFixed(1)}</div>
+                {movie.rating !== null && <div className={cls.rating}>★ {movie.rating.toFixed(1)}</div>}
                 <div className={cls.more}>
                     <div className={cls.sessions}>
                         {movie.sessions.map((s) => (

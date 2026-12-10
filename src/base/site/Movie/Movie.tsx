@@ -32,9 +32,9 @@ export default function Movie({ id }: { id: string }) {
             <div className={cls.glow} />
             <MovieHero movie={movie} onTrailer={() => setTrailerOpen(true)} />
             <Sessions movieId={movie.id} />
-            <Cast cast={movie.cast} tint={movie.tint[0]} />
+            {movie.cast.length > 0 && <Cast cast={movie.cast} tint={movie.tint[0]} />}
             <Stills paths={movie.stills} />
-            <Details info={movie.info} />
+            {movie.info.length > 0 && <Details info={movie.info} />}
             <MoreMovies excludeId={movie.id} />
             {trailerOpen && <TrailerModal movie={movie} onClose={() => setTrailerOpen(false)} />}
         </div>
