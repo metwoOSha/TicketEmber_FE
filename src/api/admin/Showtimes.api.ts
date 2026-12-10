@@ -1,35 +1,30 @@
-import { mockDelay } from '@/api/mock-delay';
-import {
-    mockCancelShowtime,
-    mockCreateShowtime,
-    mockOrdersOfShowtime,
-    mockShowtime,
-    mockUpdatePrices,
-    showtimeCounts,
-    showtimesOn,
-} from '@/mocks/admin';
+import { get, patch, post } from '@/api/http';
+import { toOrder, toShowtime, type OrderResponse, type ShowtimeResponse } from '@/api/admin/ids';
 import type { ShowtimeInput } from '@/types/admin.types';
 
-// Admin API (all routes need the admin role). TODO: backend is not connected yet; comments name the real calls.
+type ShowtimeWithOrders = { showtime: ShowtimeResponse; orders: OrderResponse[] };
 
-// Showtimes: get('/admin/showtimes?date='), get(`/admin/showtimes/${id}`), post('/admin/showtimes'),
-// patch(`/admin/showtimes/${id}/prices`), post(`/admin/showtimes/${id}/cancel`)
 export async function getShowtimes(date: string) {
-    await mockDelay();
-    return showtimesOn(date);
+    return (await get<ShowtimeResponse[]>(`/admin/showtimes?date=${date}`)).map(toShowtime);
 }
-export async function getShowtimeCounts(dates: string[]) {
-    await mockDelay(200);
-    return showtimeCounts(dates);
+
+export async function getShowtimeCounts(dates: string[]): Promise<Record<string, number>> {
+    if (dates.length === 0) return {};
+
+    const counts = await get<Record<string, number>>(`/admin/showtimes/counts?from=${dates[0]}&days=${dates.length}`);
+    return Object.fromEntries(dates.map((date) => [date, counts[date] ?? 0]));
 }
+
 export async function getShowtime(showtimeId: string) {
-    await mockDelay();
-    return { showtime: mockShowtime(showtimeId), orders: mockOrdersOfShowtime(showtimeId) };
+    const { showtime, orders } = await get<ShowtimeWithOrders>(`/admin/showtimes/${showtimeId}`);
+    return { showtime: toShowtime(showtime), orders: orders.map(toOrder) };
 }
+
 export async function createShowtime(input: ShowtimeInput) {
-    await mockDelay(500);
-    return mockCreateShowtime(input);
+    const body = { ...input, movieId: Number(input.movieId), hallId: Number(input.hallId) };
+    return toShowtime(await post<ShowtimeResponse>('/admin/showtimes', body));
 }
+
 export async function updatePrices({
     showtimeId,
     standardCents,
@@ -39,10 +34,10 @@ export async function updatePrices({
     standardCents: number;
     premiumCents: number;
 }) {
-    await mockDelay(500);
-    return mockUpdatePrices(showtimeId, standardCents, premiumCents);
+    return toShowtime(await patch<ShowtimeResponse>(`/admin/showtimes/${showtimeId}/prices`, { standardCents, premiumCents }));
 }
+
 export async function cancelShowtime(showtimeId: string) {
-    await mockDelay(800);
-    return mockCancelShowtime(showtimeId);
+    const { showtime } = await post<ShowtimeWithOrders>(`/admin/showtimes/${showtimeId}/cancel`);
+    return toShowtime(showtime);
 }
