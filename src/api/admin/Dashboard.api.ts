@@ -1,11 +1,13 @@
-import { mockDelay } from '@/api/mock-delay';
-import { mockDashboard } from '@/mocks/admin';
-import type { Period } from '@/types/admin.types';
+import { get } from '@/api/http';
+import { toOrder, toShowtime, type OrderResponse, type ShowtimeResponse } from '@/api/admin/ids';
+import type { DashboardData, Period } from '@/types/admin.types';
 
-// Admin API (all routes need the admin role). TODO: backend is not connected yet; comments name the real calls.
-// get<DashboardData>(`/admin/dashboard?period=${period}`)
+type DashboardResponse = Omit<DashboardData, 'showtimes' | 'recentOrders'> & {
+    showtimes: ShowtimeResponse[];
+    recentOrders: OrderResponse[];
+};
 
-export async function getDashboard(period: Period) {
-    await mockDelay();
-    return mockDashboard(period);
+export async function getDashboard(period: Period): Promise<DashboardData> {
+    const data = await get<DashboardResponse>(`/admin/dashboard?period=${period}`);
+    return { ...data, showtimes: data.showtimes.map(toShowtime), recentOrders: data.recentOrders.map(toOrder) };
 }
