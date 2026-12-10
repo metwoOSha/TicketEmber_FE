@@ -1,15 +1,12 @@
-import { mockDelay } from '@/api/mock-delay';
-import { mockHalls, mockSaveHall } from '@/mocks/admin';
+import { get, post, put } from '@/api/http';
+import { toHall, type HallResponse } from '@/api/admin/ids';
 import type { Hall } from '@/types/admin.types';
 
-// Admin API (all routes need the admin role). TODO: backend is not connected yet; comments name the real calls.
-
-// Halls: get('/admin/halls'), put(`/admin/halls/${id}`)
 export async function getHalls() {
-    await mockDelay();
-    return mockHalls();
+    return (await get<HallResponse[]>('/admin/halls')).map(toHall);
 }
-export async function saveHall(hall: Hall) {
-    await mockDelay(500);
-    return mockSaveHall(hall);
+
+export async function saveHall({ id, ...hall }: Hall) {
+    const saved = id ? await put<HallResponse>(`/admin/halls/${id}`, hall) : await post<HallResponse>('/admin/halls', hall);
+    return toHall(saved);
 }
