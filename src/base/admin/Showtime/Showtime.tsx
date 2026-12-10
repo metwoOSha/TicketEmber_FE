@@ -206,7 +206,7 @@ function PricesForm({ showtime }: { showtime: AdminShowtime }) {
             <form className={cls.prices} onSubmit={onSubmit} noValidate>
                 <div className={cls.pricesGrid}>
                     <TextField
-                        label="Standard, ₴"
+                        label="Standard, $"
                         type="number"
                         step="10"
                         error={errors.standard?.message}
@@ -214,7 +214,7 @@ function PricesForm({ showtime }: { showtime: AdminShowtime }) {
                         {...register('standard', { valueAsNumber: true })}
                     />
                     <TextField
-                        label="Premium, ₴"
+                        label="Premium, $"
                         type="number"
                         step="10"
                         error={errors.premium?.message}

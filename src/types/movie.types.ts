@@ -9,7 +9,7 @@ export type Session = {
     hall: string;
     seatsFree: number;
     seatsTotal: number;
-    /** Kopecks */
+    /** US cents */
     priceFromCents: number;
     priceToCents: number;
 };

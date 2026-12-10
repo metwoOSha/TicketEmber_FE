@@ -8,19 +8,19 @@ dayjs.extend(timezone);
 // Sessions are shown in cinema time, not the visitor's time.
 export const CINEMA_TZ = 'Europe/Kyiv';
 
-// The cinema sells in hryvnias. narrowSymbol gives "₴300" instead of "UAH 300.00".
-const uah = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'UAH', currencyDisplay: 'narrowSymbol' });
-const uahWhole = new Intl.NumberFormat('en-US', {
+// The cinema sells in US dollars.
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' });
+const usdWhole = new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'UAH',
+    currency: 'USD',
     currencyDisplay: 'narrowSymbol',
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
 });
 
-/** Amount in kopecks -> "₴150" or "₴150.50". */
+/** Amount in cents -> "$15" or "$12.50". */
 export function formatMoney(cents: number) {
-    return cents % 100 === 0 ? uahWhole.format(cents / 100) : uah.format(cents / 100);
+    return cents % 100 === 0 ? usdWhole.format(cents / 100) : usd.format(cents / 100);
 }
 
 const inCinema = (date: Date | string) => dayjs(date).tz(CINEMA_TZ);
@@ -43,7 +43,7 @@ export function formatDuration(minutes: number) {
     return [h && `${h}h`, m && `${m}m`].filter(Boolean).join(' ');
 }
 
-/** (15000, 22000) -> "₴150–₴220", (15000, 15000) -> "₴150" */
+/** (1250, 1800) -> "$12.50–$18", (1250, 1250) -> "$12.50" */
 export function formatPriceRange(fromCents: number, toCents: number) {
     return fromCents === toCents ? formatMoney(fromCents) : `${formatMoney(fromCents)}–${formatMoney(toCents)}`;
 }

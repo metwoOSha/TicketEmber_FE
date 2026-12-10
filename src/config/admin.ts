@@ -3,11 +3,11 @@ import type { Session } from '@/types/movie.types';
 /** Minutes the hall needs between two showtimes */
 export const CLEANING_MIN = 20;
 
-/** Default seat prices per format, kopecks: [standard, premium] */
+/** Default seat prices per format, cents: [standard, premium] */
 export const DEFAULT_PRICES: Record<Session['format'], [number, number]> = {
-    '2D': [15000, 22000],
-    '3D': [19000, 25000],
-    IMAX: [22000, 28000],
+    '2D': [1000, 1500],
+    '3D': [1300, 1800],
+    IMAX: [1600, 2200],
 };
 
 export const LANGUAGES = ['Original · UA subs', 'UA dub'];

@@ -24,7 +24,7 @@ export type SeatMap = {
     startsAt: string;
     hall: string;
     taken: string[];
-    /** Kopecks */
+    /** US cents */
     standardCents: number;
     premiumCents: number;
 };
