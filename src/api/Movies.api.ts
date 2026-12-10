@@ -1,21 +1,39 @@
-import { getMockMovie, getMockMoreMovies, getMockMovies, getMockSessions } from '@/mocks/movies';
 import type { Movie, MovieDetails, MovieWithSessions, Session } from '@/types/movie.types';
+import { ApiError, get } from '@/api/http';
 
-// TODO: backend is not connected yet. Replace each body with the matching call, e.g.
-// get<MovieWithSessions[]>(`/movies?date=${date}`)
+type MovieResponse = Omit<MovieDetails, 'info'>;
+
+const languages = new Intl.DisplayNames(['en'], { type: 'language' });
+
+function movieInfo(movie: MovieResponse): MovieDetails['info'] {
+    const info = [
+        { label: 'ORIGINAL TITLE', value: movie.title },
+        { label: 'LANGUAGE', value: languages.of(movie.originalLanguage) ?? movie.originalLanguage },
+        { label: 'YEAR', value: movie.year ? String(movie.year) : '' },
+        { label: 'AGE RATING', value: movie.ageRating ?? '' },
+    ];
+
+    return info.filter((item) => item.value);
+}
+
 export async function getMovies(date: string): Promise<MovieWithSessions[]> {
-    return getMockMovies(date);
+    return get<MovieWithSessions[]>(`/movies/showing?date=${date}`);
 }
 
 export async function getMovie(id: string): Promise<MovieDetails | null> {
-    return getMockMovie(id);
+    try {
+        const movie = await get<MovieResponse>(`/movies/${id}`);
+        return { ...movie, info: movieInfo(movie) };
+    } catch (error) {
+        if (error instanceof ApiError && (error.status === 404 || error.status === 400)) return null;
+        throw error;
+    }
 }
 
-/** All upcoming sessions of a movie; the page groups them by day. */
 export async function getMovieSessions(movieId: string): Promise<Session[]> {
-    return getMockSessions(movieId);
+    return get<Session[]>(`/movies/${movieId}/sessions`);
 }
 
 export async function getMoreMovies(excludeId: string): Promise<Movie[]> {
-    return getMockMoreMovies(excludeId);
+    return get<Movie[]>(`/movies/${excludeId}/more`);
 }
