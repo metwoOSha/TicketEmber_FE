@@ -14,7 +14,6 @@ import PageHeader from '@/components/admin/PageHeader/PageHeader';
 import Poster from '@/components/admin/Poster/Poster';
 import Button from '@/components/Button/Button';
 import Chip from '@/components/Chip/Chip';
-import Icon from '@/components/Icon/Icon';
 import Notice from '@/components/Notice/Notice';
 import Skeleton from '@/components/Skeleton/Skeleton';
 import { useAdminMovie, useArchiveMovie, useSaveMovie } from '@/hooks/admin/useAdminData';
@@ -112,15 +111,6 @@ function MovieForm({ movie }: { movie: AdminMovie | null }) {
                     movie?.tmdbId
                         ? `TMDB ${movie.tmdbId}, last synced ${dayjs(movie.lastSyncedAt).format('D MMM, HH:mm')}`
                         : 'Added by hand, not linked to TMDB'
-                }
-                actions={
-                    movie?.tmdbId ? (
-                        // TODO: POST /admin/movies/:id/sync
-                        <Button type="button" variant="ghost" size="md" onClick={() => toast('Synced from TMDB.')}>
-                            <Icon name="refresh" size={16} />
-                            Sync from TMDB
-                        </Button>
-                    ) : undefined
                 }
             />
 

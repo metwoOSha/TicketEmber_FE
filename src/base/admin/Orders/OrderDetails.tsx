@@ -92,10 +92,6 @@ export default function OrderDetails({ order }: { order: AdminOrder }) {
                 <div className={cls.detailsActions}>
                     {paid && (
                         <>
-                            {/* TODO: POST /admin/orders/:id/resend */}
-                            <Button variant="ghost" size="sm" onClick={() => toast(`Tickets sent again to ${order.email}.`)}>
-                                Resend tickets
-                            </Button>
                             <Button variant="danger" size="sm" onClick={() => setConfirm(true)}>
                                 Cancel and refund
                             </Button>

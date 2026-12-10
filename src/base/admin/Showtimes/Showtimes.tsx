@@ -36,10 +36,6 @@ export default function Showtimes() {
                 sub="Kyiv time. Each block includes 20 minutes of cleaning after the movie (striped part)."
                 actions={
                     <>
-                        {/* TODO: POST /admin/showtimes/copy { from, to } */}
-                        <Button variant="ghost" size="md" onClick={() => toast('Pick the days to copy to (coming with the backend).')}>
-                            Copy this day to…
-                        </Button>
                         <Button size="md" href="#new-showtime">
                             <Icon name="plus" size={16} />
                             Add showtime

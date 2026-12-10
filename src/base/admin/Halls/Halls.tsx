@@ -8,7 +8,6 @@ import HallGrid, { SeatSwatch } from '@/components/admin/HallGrid/HallGrid';
 import PageHeader from '@/components/admin/PageHeader/PageHeader';
 import Segmented from '@/components/admin/Segmented/Segmented';
 import Button from '@/components/Button/Button';
-import Icon from '@/components/Icon/Icon';
 import Notice from '@/components/Notice/Notice';
 import Skeleton from '@/components/Skeleton/Skeleton';
 import { useHalls, useSaveHall } from '@/hooks/admin/useAdminData';
@@ -38,13 +37,6 @@ export default function Halls() {
             <PageHeader
                 title="Halls"
                 sub="Seat layouts used for new showtimes."
-                actions={
-                    // TODO: POST /admin/halls
-                    <Button variant="ghost" size="md" disabled title="Comes with the backend">
-                        <Icon name="plus" size={16} />
-                        Add hall
-                    </Button>
-                }
             />
             <div className={cls.cols}>
                 <fieldset className={cls.list}>
