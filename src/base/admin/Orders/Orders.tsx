@@ -60,8 +60,15 @@ export default function Orders() {
                 title="Orders"
                 sub="Every booking, paid or not. Unpaid orders expire 15 minutes after they are created."
                 actions={
-                    // TODO: GET /admin/orders/export.csv
-                    <Button variant="ghost" size="md">
+                    <Button
+                        variant="ghost"
+                        size="md"
+                        onClick={() => {
+                            const filter = new URLSearchParams({ status, sort });
+                            if (debounced.trim()) filter.set('q', debounced.trim());
+                            window.location.assign(`/api/admin/orders/export.csv?${filter}`);
+                        }}
+                    >
                         <Icon name="download" size={16} />
                         Export CSV
                     </Button>
