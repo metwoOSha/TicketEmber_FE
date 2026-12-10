@@ -1,12 +1,10 @@
 import clsx from 'clsx';
 import type { HallLayout } from '@/types/booking.types';
-import { getRowAisles } from '@/utils/hall';
 import { formatMoney } from '@/utils/format';
 import cls from './SeatMap.module.css';
 
 type Props = {
     layout: HallLayout;
-    hall: string;
     taken: Set<string>;
     selected: string[];
     /** Seat that was lost to someone else: flashes red */
@@ -17,8 +15,7 @@ type Props = {
     onToggle: (id: string) => void;
 };
 
-export default function SeatMap({ layout, hall, taken, selected, flashing, zoom, standardCents, premiumCents, onToggle }: Props) {
-    const wide = layout.premiumLabel === 'Sofa';
+export default function SeatMap({ layout, taken, selected, flashing, zoom, standardCents, premiumCents, onToggle }: Props) {
     const cols = Math.max(...layout.rows.map((r) => r.seats.length));
     // Screen arc is as wide as the widest row
     const screenWidth = Math.round(cols * 38 * 0.9);
@@ -30,7 +27,6 @@ export default function SeatMap({ layout, hall, taken, selected, flashing, zoom,
 
             <div className={cls.grid} style={{ transform: `scale(${zoom})`, marginBottom: `${(zoom - 1) * layout.rows.length * 38}px` }}>
                 {layout.rows.map((row, rowIndex) => {
-                    const aisles = getRowAisles(layout, row.name, hall);
                     return (
                         <div key={row.name} className={cls.row} style={{ animationDelay: `${0.35 + rowIndex * 0.04}s` }}>
                             <span className={cls.rowName}>{row.name}</span>
@@ -41,7 +37,7 @@ export default function SeatMap({ layout, hall, taken, selected, flashing, zoom,
                                     const price = formatMoney(seat.kind === 'premium' ? premiumCents : standardCents);
                                     return (
                                         <span key={seat.id} className={cls.cell}>
-                                            {aisles.includes(seat.num - 1) && <span className={cls.aisle} />}
+                                            {row.aisles.includes(seat.num - 1) && <span className={cls.aisle} />}
                                             <button
                                                 type="button"
                                                 disabled={isTaken}
@@ -50,7 +46,7 @@ export default function SeatMap({ layout, hall, taken, selected, flashing, zoom,
                                                 className={clsx(
                                                     cls.seat,
                                                     seat.kind === 'premium' && cls.premium,
-                                                    seat.kind === 'premium' && wide && cls.wide,
+                                                    seat.wide && cls.wide,
                                                     isTaken && cls.taken,
                                                     isSelected && cls.selected,
                                                     flashing === seat.id && cls.flash

@@ -1,35 +1,67 @@
-import { cancelMockOrder, createMockOrder, getMockOrder, getMockOrders, getMockUnpaidOrder, payMockOrder } from '@/mocks/orders';
-import type { Order, PayResult } from '@/types/booking.types';
-import { mockDelay } from '@/api/mock-delay';
+import { ApiError, get, post } from '@/api/http';
+import type { Order, OrderStatus, PayResult, Ticket } from '@/types/booking.types';
 
-// TODO: backend is not connected yet. Real calls:
-// post<Order>('/orders', { sessionId, seats }), get<Order>(`/orders/${id}`), post(`/orders/${id}/pay`), ...
+type OrderResponse = {
+    id: string;
+    code: string;
+    status: OrderStatus;
+    screeningId: number;
+    startsAt: string;
+    hall: string;
+    movie: { id: number; title: string; tint: string[] };
+    seats: string[];
+    totalCents: number;
+    expiresAt: string;
+    email: string;
+    tickets: Ticket[];
+};
 
-/** Holds the seats for 15 minutes. Rejects with ApiError 409 when a seat is already taken. */
-export async function createOrder(input: { sessionId: string; seats: string[] }): Promise<Order> {
-    await mockDelay();
-    return createMockOrder(input.sessionId, input.seats);
+function toOrder(order: OrderResponse): Order {
+    return {
+        id: order.id,
+        code: order.code,
+        status: order.status,
+        sessionId: String(order.screeningId),
+        movieId: String(order.movie.id),
+        movieTitle: order.movie.title,
+        startsAt: order.startsAt,
+        hall: order.hall,
+        seats: order.seats,
+        totalCents: order.totalCents,
+        expiresAt: order.expiresAt,
+        usedAt: order.tickets.find((ticket) => ticket.usedAt)?.usedAt ?? null,
+        email: order.email,
+        tintColor: order.movie.tint[0] ?? '#444444',
+        tickets: order.tickets,
+    };
+}
+
+export async function createOrder(input: { sessionId: string; seatIds: number[] }): Promise<Order> {
+    return toOrder(await post<OrderResponse>('/orders', { screeningId: Number(input.sessionId), screeningSeatIds: input.seatIds }));
 }
 
 export async function getOrder(id: string): Promise<Order | null> {
-    return getMockOrder(id);
+    try {
+        return toOrder(await get<OrderResponse>(`/orders/${id}`));
+    } catch (error) {
+        if (error instanceof ApiError && (error.status === 404 || error.status === 400)) return null;
+        throw error;
+    }
 }
 
 export async function getOrders(): Promise<Order[]> {
-    return getMockOrders();
+    return (await get<OrderResponse[]>('/orders')).map(toOrder);
 }
 
-/** The user's pending (unpaid) order, if any. */
 export async function getUnpaidOrder(): Promise<Order | null> {
-    return getMockUnpaidOrder();
+    const { order } = await get<{ order: OrderResponse | null }>('/orders/unpaid');
+    return order ? toOrder(order) : null;
 }
 
 export async function payOrder(input: { id: string }): Promise<PayResult> {
-    await mockDelay(900);
-    return payMockOrder(input.id);
+    return post<PayResult>(`/orders/${input.id}/pay`);
 }
 
 export async function cancelOrder(id: string): Promise<Order> {
-    await mockDelay();
-    return cancelMockOrder(id);
+    return toOrder(await post<OrderResponse>(`/orders/${id}/cancel`));
 }

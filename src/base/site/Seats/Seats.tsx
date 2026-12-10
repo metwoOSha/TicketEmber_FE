@@ -11,7 +11,7 @@ import { useSeatMap } from '@/hooks/useSeats';
 import { useAuthStore } from '@/store/auth.store';
 import { useBookingStore } from '@/store/booking.store';
 import { formatDay, formatTime } from '@/utils/format';
-import { getHallLayout, MAX_SEATS } from '@/utils/hall';
+import { MAX_SEATS } from '@/utils/hall';
 import OrderStub, { type SeatGroup } from './OrderStub/OrderStub';
 import SeatLegend from './SeatLegend/SeatLegend';
 import SeatMap from './SeatMap/SeatMap';
@@ -39,7 +39,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const [limitHit, setLimitHit] = useState(false);
     const knownTaken = useRef<Set<string> | null>(null);
 
-    const layout = useMemo(() => (map ? getHallLayout(map.hall) : null), [map]);
+    const layout = map?.layout ?? null;
     const taken = useMemo(() => new Set(map?.taken ?? []), [map]);
 
     // Seats that others took while we were looking: drop them from our pick and show a note
@@ -105,7 +105,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
             return;
         }
         setSelection(null);
-        createOrder.mutate({ sessionId, seats: selected });
+        createOrder.mutate({ sessionId, seatIds: selected.map((id) => map.seatIds[id]) });
     };
 
     return (
@@ -125,7 +125,6 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                     <div className={cls.body}>
                         <SeatMap
                             layout={layout}
-                            hall={map.hall}
                             taken={taken}
                             selected={selected}
                             flashing={conflictSeat}

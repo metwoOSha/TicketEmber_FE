@@ -1,13 +1,11 @@
 export type SeatKind = 'standard' | 'premium';
 
-export type Seat = { id: string; row: string; num: number; kind: SeatKind };
+export type Seat = { id: string; row: string; num: number; kind: SeatKind; wide: boolean };
 
-export type HallRow = { name: string; seats: Seat[] };
+export type HallRow = { name: string; aisles: number[]; seats: Seat[] };
 
 export type HallLayout = {
     rows: HallRow[];
-    /** Seat count after which an aisle gap is drawn (per row) */
-    aisles: number[];
     /** Name of the premium seat kind in the legend: "Sofa", "Premium" */
     premiumLabel: string;
     /** Big halls get zoom controls */
@@ -23,7 +21,9 @@ export type SeatMap = {
     /** ISO string */
     startsAt: string;
     hall: string;
+    layout: HallLayout;
     taken: string[];
+    seatIds: Record<string, number>;
     /** US cents */
     standardCents: number;
     premiumCents: number;
@@ -49,6 +49,9 @@ export type Order = {
     usedAt: string | null;
     email: string;
     tintColor: string;
+    tickets: Ticket[];
 };
 
-export type PayResult = { status: 'paid' | 'expired'; order: Order };
+export type Ticket = { code: string; seat: string; usedAt: string | null };
+
+export type PayResult = { status: 'pending' | 'paid' | 'expired'; checkoutUrl?: string };
