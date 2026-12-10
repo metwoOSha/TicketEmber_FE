@@ -183,7 +183,6 @@ const UPCOMING: UpcomingMovie[] = [
         kicker: 'RELEASE',
         releaseDate: '2026-12-11',
         tint: ['#2B8F6B', '#06130E'],
-        notify: true,
     },
     {
         id: 'matrix-resurrections',
@@ -192,7 +191,6 @@ const UPCOMING: UpcomingMovie[] = [
         kicker: 'BACK IN CINEMAS',
         releaseDate: '2026-12-12',
         tint: ['#1F7A52', '#050507'],
-        notify: false,
     },
     {
         id: 'dune-3',
@@ -201,7 +199,6 @@ const UPCOMING: UpcomingMovie[] = [
         kicker: 'RELEASE',
         releaseDate: '2026-12-18',
         tint: ['#B8742A', '#120A04'],
-        notify: false,
     },
     {
         id: 'avengers-doomsday',
@@ -210,7 +207,6 @@ const UPCOMING: UpcomingMovie[] = [
         kicker: 'RELEASE',
         releaseDate: '2026-12-18',
         tint: ['#3F63D6', '#070B1A'],
-        notify: false,
     },
 ];
 

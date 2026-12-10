@@ -53,10 +53,9 @@ export type UpcomingMovie = {
     meta: string;
     /** "Release" or "Back in cinemas" */
     kicker: string;
-    /** ISO date */
-    releaseDate: string;
+    /** ISO date, null while it is not announced */
+    releaseDate: string | null;
     tint: [string, string];
-    notify: boolean;
 };
 
 export type SearchHit = {
