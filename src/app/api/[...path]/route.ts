@@ -1,5 +1,6 @@
 import { env } from '@/config/env';
-import { getAccessToken } from '@/helpers/cookies';
+import { getAccessToken, getRefreshToken } from '@/helpers/cookies';
+import { refreshTokens } from '@/helpers/refresh';
 
 type Ctx = { params: Promise<{ path: string[] }> };
 
@@ -16,16 +17,20 @@ async function forward(req: Request, ctx: Ctx) {
     if (contentType) headers.set('content-type', contentType);
     headers.set('accept', req.headers.get('accept') ?? 'application/json');
 
-    const token = await getAccessToken();
-    if (token) headers.set('authorization', `Bearer ${token}`);
-
     const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
-    const upstream = await fetch(target, {
-        method: req.method,
-        headers,
-        body: hasBody ? await req.arrayBuffer() : undefined,
-        cache: 'no-store',
-    });
+    const body = hasBody ? await req.arrayBuffer() : undefined;
+
+    const send = (token: string | undefined) => {
+        if (token) headers.set('authorization', `Bearer ${token}`);
+        return fetch(target, { method: req.method, headers, body, cache: 'no-store' });
+    };
+
+    let upstream = await send(await getAccessToken());
+
+    if (upstream.status === 401 && (await getRefreshToken())) {
+        const fresh = await refreshTokens();
+        if (fresh) upstream = await send(fresh);
+    }
 
     const responseHeaders = new Headers(upstream.headers);
     SKIP_RESPONSE_HEADERS.forEach((h) => responseHeaders.delete(h));
@@ -35,5 +40,4 @@ async function forward(req: Request, ctx: Ctx) {
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
 }
 
-// TODO: on 401, try /auth/refresh once (rotating refresh token) and retry the request.
 export { forward as GET, forward as POST, forward as PUT, forward as PATCH, forward as DELETE };
