@@ -43,22 +43,24 @@ export default function MovieColumn({ movie, index }: Props) {
                 </div>
                 {movie.rating !== null && <div className={cls.rating}>★ {movie.rating.toFixed(1)}</div>}
                 <div className={cls.more}>
-                    <div className={cls.sessions}>
-                        {movie.sessions.map((s) => (
-                            <Link key={s.id} href={`/seats/${s.id}`} className={cls.session}>
-                                <span className={cls.time}>{formatTime(s.startsAt)}</span>
-                                <span className={cls.sub}>
-                                    {s.format} · {s.language}
-                                </span>
-                                <span className={cls.muted}>
-                                    {s.hall} · from {formatPriceRange(s.priceFromCents, s.priceToCents)}
-                                </span>
-                            </Link>
-                        ))}
+                    <div className={cls.moreInner}>
+                        <div className={cls.sessions}>
+                            {movie.sessions.map((s) => (
+                                <Link key={s.id} href={`/seats/${s.id}`} className={cls.session}>
+                                    <span className={cls.time}>{formatTime(s.startsAt)}</span>
+                                    <span className={cls.sub}>
+                                        {s.format} · {s.language}
+                                    </span>
+                                    <span className={cls.muted}>
+                                        {s.hall} · from {formatPriceRange(s.priceFromCents, s.priceToCents)}
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                        <Link href={`/movies/${movie.id}`} className={cls.cta}>
+                            ABOUT THE FILM <span>→</span>
+                        </Link>
                     </div>
-                    <Link href={`/movies/${movie.id}`} className={cls.cta}>
-                        ABOUT THE FILM <span>→</span>
-                    </Link>
                 </div>
             </div>
         </div>
