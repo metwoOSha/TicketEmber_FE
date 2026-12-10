@@ -3,7 +3,9 @@ import ResultContainer from '@/base/site/Result/ResultContainer';
 
 export const metadata: Metadata = { title: 'Payment result' };
 
-export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    return <ResultContainer id={id} />;
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string }> };
+
+export default async function ResultPage({ params, searchParams }: Props) {
+    const [{ id }, { paid }] = await Promise.all([params, searchParams]);
+    return <ResultContainer id={id} justPaid={paid === '1'} />;
 }

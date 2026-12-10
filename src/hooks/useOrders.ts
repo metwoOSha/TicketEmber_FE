@@ -4,8 +4,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { cancelOrder, createOrder, getOrder, getOrders, getUnpaidOrder, payOrder } from '@/api/Orders.api';
 
-export function useOrder(id: string) {
-    return useQuery({ queryKey: ['order', id], queryFn: () => getOrder(id) });
+const PAYMENT_POLL_MS = 2000;
+
+export function useOrder(id: string, { waitForPayment = false } = {}) {
+    return useQuery({
+        queryKey: ['order', id],
+        queryFn: () => getOrder(id),
+        refetchInterval: (query) => (waitForPayment && query.state.data?.status === 'pending' ? PAYMENT_POLL_MS : false),
+    });
 }
 
 export function useOrders() {
@@ -33,7 +39,11 @@ export function usePayOrder() {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: payOrder,
-        onSuccess: (_result, { id }) => {
+        onSuccess: (result, { id }) => {
+            if (result.checkoutUrl) {
+                window.location.assign(result.checkoutUrl);
+                return;
+            }
             void queryClient.invalidateQueries({ queryKey: ['order', id] });
             void queryClient.invalidateQueries({ queryKey: ['unpaid-order'] });
             void queryClient.invalidateQueries({ queryKey: ['orders'] });

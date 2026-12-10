@@ -10,7 +10,7 @@ const VARIANTS = {
     paid: {
         kicker: 'PAYMENT SUCCESSFUL',
         word: 'Enjoy.',
-        text: 'Your tickets are ready and were sent to your email.',
+        text: 'Your tickets are ready.',
         glow: 'rgb(40 170 115 / 0.45)',
         accent: 'var(--color-success)',
         cta: 'View tickets',
