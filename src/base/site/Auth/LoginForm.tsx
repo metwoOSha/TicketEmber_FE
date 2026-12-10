@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import Button from '@/components/Button/Button';
 import Input from '@/components/Input/Input';
-import NavLink from '@/components/NavLink/NavLink';
 import { useLogin } from '@/hooks/useAuth';
 import { type LoginValues, loginSchema } from '@/schemas/auth.schema';
 import { useBookingStore } from '@/store/booking.store';
@@ -40,9 +39,6 @@ export default function LoginForm() {
                 <Button type="submit" arrow loading={isPending}>
                     {hasHold ? 'Log in and continue' : 'Log in'}
                 </Button>
-                <NavLink href="/forgot" className={cls.small}>
-                    Forgot password?
-                </NavLink>
             </div>
             <p className={cls.note}>Demo project: payments are fake, no real money. Use any email.</p>
         </form>
