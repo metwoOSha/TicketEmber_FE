@@ -19,7 +19,19 @@ export default function MovieColumn({ movie, index }: Props) {
                     background: `radial-gradient(ellipse 70% 38% at 50% 30%, ${tint1} 0%, transparent 72%), linear-gradient(175deg, ${tint2}, #07070a)`,
                 }}
             >
-                {poster && <img className={cls.poster} src={poster} alt={`${movie.title} poster`} />}
+                {poster && (
+                    <img
+                        className={cls.poster}
+                        src={poster}
+                        alt={`${movie.title} poster`}
+                        ref={(img) => {
+                            if (img?.complete) img.dataset.loaded = 'true';
+                        }}
+                        onLoad={(e) => {
+                            e.currentTarget.dataset.loaded = 'true';
+                        }}
+                    />
+                )}
             </div>
             <div className={cls.shade} />
             <div className={cls.info}>
