@@ -46,6 +46,16 @@
     color: var(--color-text);
 }
 
+button.link {
+    padding: 0;
+    font-family: inherit;
+    font-weight: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
 .bottom {
     display: flex;
     justify-content: space-between;

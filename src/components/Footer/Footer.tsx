@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/Logo/Logo';
+import FooterAccount from './FooterAccount';
 import cls from './Footer.module.css';
 
 const COLUMNS = [
@@ -8,14 +9,6 @@ const COLUMNS = [
         links: [
             { href: '/', label: 'Now showing' },
             { href: '/coming-soon', label: 'Coming soon' },
-        ],
-    },
-    {
-        title: 'ACCOUNT',
-        links: [
-            { href: '/my-tickets', label: 'My tickets' },
-            { href: '/settings', label: 'Settings' },
-            { href: '/login', label: 'Log in' },
         ],
     },
 ];
@@ -40,6 +33,7 @@ export default function Footer() {
                         ))}
                     </div>
                 ))}
+                <FooterAccount />
             </div>
             <div className={cls.bottom}>
                 <span>© 2026 Ticketember</span>
