@@ -13,5 +13,3 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
 
     return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
-
-// TODO: add the auth provider/store next to this one when login is implemented.

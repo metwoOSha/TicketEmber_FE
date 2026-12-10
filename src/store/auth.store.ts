@@ -6,7 +6,6 @@ type AuthState = {
     setUser: (user: User | null) => void;
 };
 
-// TODO: replace with a real /auth/me query once the backend is connected (the cookie is httpOnly).
 export const useAuthStore = create<AuthState>((set) => ({
     user: null,
     setUser: (user) => set({ user }),
