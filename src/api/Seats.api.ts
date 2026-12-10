@@ -37,7 +37,13 @@ function toSeatMap(res: SeatMapResponse): SeatMap {
             if (!seat || seat.status !== 'FREE') taken.push(id);
             if (seat) seatIds[id] = seat.id;
 
-            return { id, row: name, num, kind: seat && seat.type !== 'STANDARD' ? ('premium' as const) : ('standard' as const), wide: seat?.type === 'SOFA' };
+            return {
+                id,
+                row: name,
+                num,
+                kind: seat && seat.type !== 'STANDARD' ? ('premium' as const) : ('standard' as const),
+                wide: seat?.type === 'SOFA',
+            };
         });
 
         return { name, aisles: sofaRow ? res.hall.sofaAisles : res.hall.aisles, seats };

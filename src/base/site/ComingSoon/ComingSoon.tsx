@@ -26,7 +26,9 @@ export default function ComingSoon() {
                         <div className={cls.release}>
                             <span className={cls.when}>
                                 <span className={cls.kicker}>{film.kicker}</span>
-                                <span>{film.releaseDate ? dayjs.tz(film.releaseDate, CINEMA_TZ).format('ddd D MMM') : 'Date to be announced'}</span>
+                                <span>
+                                    {film.releaseDate ? dayjs.tz(film.releaseDate, CINEMA_TZ).format('ddd D MMM') : 'Date to be announced'}
+                                </span>
                             </span>
                         </div>
                     </article>
