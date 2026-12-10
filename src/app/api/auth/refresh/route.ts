@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
+import { refreshTokens } from '@/helpers/refresh';
 
-// TODO: call the backend /auth/refresh and set the httpOnly cookies (helpers/cookies.ts).
 export async function POST() {
-    return NextResponse.json({ message: 'Not implemented' }, { status: 501 });
+    const accessToken = await refreshTokens();
+
+    if (!accessToken) {
+        return NextResponse.json({ message: 'Session expired' }, { status: 401 });
+    }
+
+    return new NextResponse(null, { status: 204 });
 }
