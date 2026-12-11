@@ -34,10 +34,7 @@ export default function Halls() {
 
     return (
         <>
-            <PageHeader
-                title="Halls"
-                sub="Seat layouts used for new showtimes."
-            />
+            <PageHeader title="Halls" sub="Seat layouts used for new showtimes." />
             <div className={cls.cols}>
                 <fieldset className={cls.list}>
                     <legend className="sr-only">Halls</legend>

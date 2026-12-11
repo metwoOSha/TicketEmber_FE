@@ -19,8 +19,26 @@
     filter: none;
 }
 
-.state {
-    margin: auto;
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    height: 100%;
+    padding: 0 var(--page-padding);
+    text-align: center;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.text {
+    max-width: 40ch;
     color: var(--color-text-muted);
 }
 
