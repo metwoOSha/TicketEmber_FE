@@ -23,7 +23,7 @@ const TABS: { key: Tab; label: string }[] = [
 /** Upcoming: awaiting payment or paid, and the session has not started. Everything else is history. */
 const isUpcoming = (o: Order) => (o.status === 'pending' || o.status === 'paid') && dayjs(o.startsAt).isAfter(dayjs());
 
-const SUGGESTIONS = 4;
+const SUGGESTIONS = 6;
 const [TODAY] = getNextDays(1);
 
 const EMPTY: Record<Tab, { title: string; text: string }> = {
