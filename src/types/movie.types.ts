@@ -56,6 +56,7 @@ export type UpcomingMovie = {
     /** ISO date, null while it is not announced */
     releaseDate: string | null;
     tint: [string, string];
+    posterPath: string | null;
 };
 
 export type SearchHit = {
