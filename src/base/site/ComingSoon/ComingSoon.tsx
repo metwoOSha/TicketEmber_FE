@@ -1,6 +1,7 @@
 'use client';
 
 import dayjs from 'dayjs';
+import Link from 'next/link';
 import { useUpcoming } from '@/hooks/useUpcoming';
 import { CINEMA_TZ } from '@/utils/format';
 import { tmdbImage } from '@/utils/tmdb';
@@ -17,7 +18,12 @@ export default function ComingSoon() {
                 {films.map((film, i) => {
                     const poster = tmdbImage(film.posterPath, 'w500');
                     return (
-                        <article key={film.id} className={cls.card} style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
+                        <Link
+                            key={film.id}
+                            href={`/movies/${film.id}`}
+                            className={cls.card}
+                            style={{ animationDelay: `${0.1 + i * 0.12}s` }}
+                        >
                             <div
                                 className={cls.poster}
                                 style={{
@@ -50,7 +56,7 @@ export default function ComingSoon() {
                                     </span>
                                 </span>
                             </div>
-                        </article>
+                        </Link>
                     );
                 })}
             </div>
