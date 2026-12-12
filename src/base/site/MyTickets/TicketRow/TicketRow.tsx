@@ -18,8 +18,9 @@ type Props = { order: Order; cancelling: boolean; onCancel: (id: string) => void
 
 /** One order as a horizontal ticket: time block, details, status block. */
 export default function TicketRow({ order, cancelling, onCancel }: Props) {
-    const { clock, percent } = useCountdown(order.status === 'pending' ? order.expiresAt : undefined);
-    const status = STATUS[order.status];
+    const { clock, percent, expired } = useCountdown(order.status === 'pending' ? order.expiresAt : undefined);
+    const state: OrderStatus = order.status === 'pending' && expired ? 'expired' : order.status;
+    const status = STATUS[state];
 
     return (
         <div className={clsx(cls.row, cls[status.tone])}>
@@ -50,15 +51,15 @@ export default function TicketRow({ order, cancelling, onCancel }: Props) {
             <div className={cls.status}>
                 <div className={cls.statusText}>
                     <span className={cls.dot} />
-                    {order.status === 'pending' ? `${status.text} · ${clock} left` : status.text}
+                    {state === 'pending' ? `${status.text} · ${clock} left` : status.text}
                 </div>
-                {order.status === 'pending' && (
+                {state === 'pending' && (
                     <div className={cls.bar}>
                         <div className={cls.fill} style={{ width: `${percent}%` }} />
                     </div>
                 )}
                 <div className={cls.actions}>
-                    {order.status === 'pending' && (
+                    {state === 'pending' && (
                         <Button href={`/checkout/${order.id}`} arrow className={cls.small}>
                             Pay now
                         </Button>
@@ -68,7 +69,7 @@ export default function TicketRow({ order, cancelling, onCancel }: Props) {
                             View ticket
                         </Button>
                     )}
-                    {order.status === 'pending' && (
+                    {state === 'pending' && (
                         <Button variant="ghost" className={cls.small} loading={cancelling} onClick={() => onCancel(order.id)}>
                             Cancel
                         </Button>

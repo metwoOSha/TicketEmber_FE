@@ -1,6 +1,5 @@
 'use client';
 
-import dayjs from 'dayjs';
 import Link from 'next/link';
 import { useState } from 'react';
 import Button from '@/components/Button/Button';
@@ -8,8 +7,8 @@ import PageContainer from '@/components/PageContainer/PageContainer';
 import Skeleton from '@/components/Skeleton/Skeleton';
 import { useMovies } from '@/hooks/useMovies';
 import { useCancelOrder, useOrders } from '@/hooks/useOrders';
-import type { Order } from '@/types/booking.types';
 import { getNextDays } from '@/utils/days';
+import { isUpcoming } from '@/utils/orders';
 import { tmdbImage } from '@/utils/tmdb';
 import TicketRow from './TicketRow/TicketRow';
 import cls from './MyTickets.module.css';
@@ -20,11 +19,7 @@ const TABS: { key: Tab; label: string }[] = [
     { key: 'history', label: 'HISTORY' },
 ];
 
-/** Upcoming: awaiting payment or paid, and the session has not started. Everything else is history. */
-const isUpcoming = (o: Order) => (o.status === 'pending' || o.status === 'paid') && dayjs(o.startsAt).isAfter(dayjs());
-
 const SUGGESTIONS = 6;
-const [TODAY] = getNextDays(1);
 
 const EMPTY: Record<Tab, { title: string; text: string }> = {
     upcoming: { title: 'No upcoming tickets', text: 'Pick a film and a seat, and your tickets will show up here.' },
@@ -33,7 +28,8 @@ const EMPTY: Record<Tab, { title: string; text: string }> = {
 
 export default function MyTickets({ initialTab }: { initialTab: Tab }) {
     const { data: orders, isPending } = useOrders();
-    const { data: showing } = useMovies(TODAY);
+    const [today] = useState(() => getNextDays(1)[0]);
+    const { data: showing } = useMovies(today);
     const suggestions = (showing ?? []).slice(0, SUGGESTIONS);
     const cancel = useCancelOrder();
     // The tab is also kept in the URL (without a server round trip), so reload and Back keep it

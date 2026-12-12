@@ -36,6 +36,7 @@ export type Order = {
     movieId: string;
     movieTitle: string;
     startsAt: string;
+    endsAt: string;
     hall: string;
     seats: string[];
     totalCents: number;
