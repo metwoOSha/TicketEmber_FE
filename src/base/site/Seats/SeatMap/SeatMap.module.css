@@ -18,12 +18,21 @@
     content: '';
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
-    height: 260px;
-    background: linear-gradient(to bottom, rgb(150 140 255 / 0.22), transparent);
-    clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    left: -25%;
+    right: -25%;
+    height: var(--hall-height);
+    background: conic-gradient(
+        at 50% calc(-1 * var(--screen-width)),
+        transparent 153.4deg,
+        rgb(150 140 255 / 0.14) 159deg,
+        rgb(150 140 255 / 0.14) 201deg,
+        transparent 206.6deg
+    );
+    mask-image:
+        linear-gradient(to bottom, #000, rgb(0 0 0 / 0.55) 25%, rgb(0 0 0 / 0.25) 60%, transparent),
+        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+    transition: height 0.5s var(--ease-out);
     pointer-events: none;
 }
 

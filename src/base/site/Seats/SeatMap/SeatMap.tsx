@@ -22,7 +22,16 @@ export default function SeatMap({ layout, taken, selected, flashing, zoom, stand
 
     return (
         <div className={cls.wrap}>
-            <div className={cls.screen} style={{ width: screenWidth }} />
+            <div
+                className={cls.screen}
+                style={
+                    {
+                        width: screenWidth,
+                        '--screen-width': `${screenWidth}px`,
+                        '--hall-height': `${Math.round((layout.rows.length * 36 - 8) * zoom + 60)}px`,
+                    } as React.CSSProperties
+                }
+            />
             <span className={cls.screenLabel}>SCREEN</span>
 
             <div className={cls.grid} style={{ transform: `scale(${zoom})`, marginBottom: `${(zoom - 1) * layout.rows.length * 38}px` }}>
