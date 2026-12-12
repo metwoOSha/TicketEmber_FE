@@ -7,7 +7,7 @@
     align-items: start;
     min-height: 780px;
     /* Measured from the header, which is taller on mobile (second row with the links) */
-    padding: calc(var(--header-height) + 56px) var(--page-padding) 0;
+    padding: calc(var(--header-height) + 56px) var(--page-padding) var(--space-7);
 }
 
 .backdrop {
@@ -180,5 +180,11 @@
         width: min(260px, 70%);
         height: auto;
         aspect-ratio: 2 / 3;
+    }
+}
+
+@media (max-width: 767px) {
+    .back {
+        min-height: 44px;
     }
 }

@@ -8,10 +8,6 @@ export type HallLayout = {
     rows: HallRow[];
     /** Name of the premium seat kind in the legend: "Sofa", "Premium" */
     premiumLabel: string;
-    /** Big halls get zoom controls */
-    big: boolean;
-    /** Default zoom for big halls so the whole hall fits */
-    fitZoom: number;
 };
 
 export type SeatMap = {
@@ -40,6 +36,7 @@ export type Order = {
     movieId: string;
     movieTitle: string;
     startsAt: string;
+    endsAt: string;
     hall: string;
     seats: string[];
     totalCents: number;

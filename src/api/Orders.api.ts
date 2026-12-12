@@ -7,6 +7,7 @@ type OrderResponse = {
     status: OrderStatus;
     screeningId: number;
     startsAt: string;
+    endsAt?: string;
     hall: string;
     movie: { id: number; title: string; tint: string[] };
     seats: string[];
@@ -25,6 +26,7 @@ function toOrder(order: OrderResponse): Order {
         movieId: String(order.movie.id),
         movieTitle: order.movie.title,
         startsAt: order.startsAt,
+        endsAt: order.endsAt ?? order.startsAt,
         hall: order.hall,
         seats: order.seats,
         totalCents: order.totalCents,

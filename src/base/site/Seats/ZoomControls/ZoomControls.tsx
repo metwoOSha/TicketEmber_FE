@@ -6,7 +6,7 @@ const STEP = 0.1;
 
 /** Zoom for big halls. */
 export default function ZoomControls({ zoom, onChange, fit }: Props) {
-    const set = (value: number) => onChange(Math.min(1.4, Math.max(0.4, Math.round(value * 10) / 10)));
+    const set = (value: number) => onChange(Math.min(2, Math.max(0.4, Math.round(value * 10) / 10)));
 
     return (
         <div className={cls.zoom}>

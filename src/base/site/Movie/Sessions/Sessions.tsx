@@ -9,11 +9,10 @@ import { getSessionDay } from '@/utils/session';
 import SessionRow from './SessionRow';
 import cls from './Sessions.module.css';
 
-const DAYS = getNextDays(14);
-
 export default function Sessions({ movieId }: { movieId: string }) {
     const { data: sessions = [] } = useMovieSessions(movieId);
-    const [day, setDay] = useState(DAYS[0]);
+    const [days] = useState(() => getNextDays(14));
+    const [day, setDay] = useState(days[0]);
 
     const byDay = useMemo(() => {
         const map = new Map<string, typeof sessions>();
@@ -25,14 +24,14 @@ export default function Sessions({ movieId }: { movieId: string }) {
     }, [sessions]);
 
     const dayList = byDay.get(day) ?? [];
-    const nextDay = DAYS.find((d) => d > day && byDay.has(d));
-    const emptyDays = DAYS.filter((d) => !byDay.has(d));
+    const nextDay = days.find((d) => d > day && byDay.has(d));
+    const emptyDays = days.filter((d) => !byDay.has(d));
 
     return (
         <section className={cls.section}>
             <div className={cls.head}>
                 <SectionTitle>SESSIONS</SectionTitle>
-                <DayStrip days={DAYS} value={day} onChange={setDay} mutedDays={emptyDays} />
+                <DayStrip days={days} value={day} onChange={setDay} mutedDays={emptyDays} />
             </div>
             <div className={cls.cols} aria-hidden>
                 <span>START</span>

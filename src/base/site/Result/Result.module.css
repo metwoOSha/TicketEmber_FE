@@ -13,7 +13,7 @@
     flex-direction: column;
     align-items: center;
     gap: 22px;
-    min-height: calc(100vh - var(--header-height) - var(--space-8) - 40px);
+    min-height: calc(var(--screen-h) - var(--header-height) - var(--space-8) - 40px);
     justify-content: center;
     text-align: center;
 }

@@ -34,6 +34,7 @@ export default function MovieColumn({ movie, index }: Props) {
                 )}
             </div>
             <div className={cls.shade} />
+            <Link href={`/movies/${movie.id}`} className={cls.cover} aria-label={movie.title} tabIndex={-1} />
             <div className={cls.info}>
                 <Link href={`/movies/${movie.id}`} className={cls.name}>
                     {movie.title}

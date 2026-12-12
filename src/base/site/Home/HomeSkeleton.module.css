@@ -49,7 +49,7 @@
 
     .col {
         flex: none;
-        height: 70vh;
+        height: calc(var(--screen-h) * 0.7);
         border-right: 0;
         border-bottom: 1px solid color-mix(in srgb, var(--color-text) 4%, transparent);
     }
