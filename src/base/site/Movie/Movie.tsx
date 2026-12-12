@@ -31,7 +31,7 @@ export default function Movie({ id }: { id: string }) {
             <title>{`${movie.title} · Ticketember`}</title>
             <div className={cls.glow} />
             <MovieHero movie={movie} onTrailer={() => setTrailerOpen(true)} />
-            <Sessions movieId={movie.id} />
+            {movie.status !== 'soon' && <Sessions movieId={movie.id} />}
             {movie.cast.length > 0 && <Cast cast={movie.cast} tint={movie.tint[0]} />}
             <Stills paths={movie.stills} />
             {movie.info.length > 0 && <Details info={movie.info} />}
