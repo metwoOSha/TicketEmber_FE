@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type SeatSelection = {
     sessionId: string;
@@ -13,8 +14,13 @@ type BookingState = {
     setSelection: (selection: SeatSelection | null) => void;
 };
 
-/** Seats picked before the user logged in, so login can say what is waiting. */
-export const useBookingStore = create<BookingState>((set) => ({
-    selection: null,
-    setSelection: (selection) => set({ selection }),
-}));
+/** Seats picked before the user logged in, so login can say what is waiting. Kept in sessionStorage, so a reload keeps them. */
+export const useBookingStore = create<BookingState>()(
+    persist(
+        (set) => ({
+            selection: null,
+            setSelection: (selection) => set({ selection }),
+        }),
+        { name: 'ticketember-booking', storage: createJSONStorage(() => sessionStorage) }
+    )
+);
