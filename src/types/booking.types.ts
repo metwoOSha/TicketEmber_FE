@@ -8,8 +8,6 @@ export type HallLayout = {
     rows: HallRow[];
     /** Name of the premium seat kind in the legend: "Sofa", "Premium" */
     premiumLabel: string;
-    /** Big halls get zoom controls */
-    big: boolean;
 };
 
 export type SeatMap = {

@@ -11,7 +11,7 @@ import { useSeatMap } from '@/hooks/useSeats';
 import { useAuthStore } from '@/store/auth.store';
 import { useBookingStore } from '@/store/booking.store';
 import { formatDay, formatTime } from '@/utils/format';
-import { MAX_SEATS, SEAT_MAP_EXTRA, hallHeight, hallWidth } from '@/utils/hall';
+import { MAX_FIT_ZOOM, MAX_SEATS, SEAT_MAP_EXTRA, hallHeight, hallWidth } from '@/utils/hall';
 import OrderStub, { type SeatGroup } from './OrderStub/OrderStub';
 import SeatLegend from './SeatLegend/SeatLegend';
 import SeatMap from './SeatMap/SeatMap';
@@ -102,7 +102,8 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const conflictMessage = createOrder.error instanceof ApiError && createOrder.error.status === 409 ? createOrder.error.message : null;
 
     const fit = Math.min(space.width / hallWidth(layout), space.height / hallHeight(layout));
-    const fitZoom = space.width ? Math.min(2, Math.max(0.4, Math.floor(fit * 20) / 20)) : 1;
+    const fitZoom = space.width ? Math.min(MAX_FIT_ZOOM, Math.max(space.width < 700 ? 0.8 : 0.4, Math.floor(fit * 20) / 20)) : 1;
+    const needsZoom = space.width > 0 && fit < 1;
     const currentZoom = zoom ?? fitZoom;
     const total = layout.rows.reduce((n, r) => n + r.seats.length, 0);
     const free = total - taken.size;
@@ -147,7 +148,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                             taken={taken}
                             selected={selected}
                             flashing={conflictSeat}
-                            zoom={layout.big ? currentZoom : 1}
+                            zoom={currentZoom}
                             standardCents={map.standardCents}
                             premiumCents={map.premiumCents}
                             onToggle={toggle}
@@ -159,7 +160,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                                 {liveCount} {liveCount === 1 ? 'seat was' : 'seats were'} just taken by others
                             </Notice>
                         )}
-                        {layout.big && <ZoomControls zoom={currentZoom} fit={fitZoom} onChange={setZoom} />}
+                        {needsZoom && <ZoomControls zoom={currentZoom} fit={fitZoom} onChange={setZoom} />}
                         <SeatLegend
                             premiumLabel={layout.premiumLabel}
                             standardCents={map.standardCents}

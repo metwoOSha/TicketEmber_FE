@@ -16,7 +16,6 @@ type SeatMapResponse = {
 };
 
 const ROW_NAMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const BIG_HALL_SEATS = 150;
 
 function toSeatMap(res: SeatMapResponse): SeatMap {
     const taken: string[] = [];
@@ -49,8 +48,6 @@ function toSeatMap(res: SeatMapResponse): SeatMap {
     });
 
     const types = new Set(res.seats.map((seat) => seat.type));
-    const total = rows.reduce((sum, row) => sum + row.seats.length, 0);
-    const big = total > BIG_HALL_SEATS;
 
     return {
         sessionId: String(res.id),
@@ -61,7 +58,6 @@ function toSeatMap(res: SeatMapResponse): SeatMap {
         layout: {
             rows,
             premiumLabel: types.has('SOFA') && !types.has('PREMIUM') ? 'Sofa' : 'Premium',
-            big,
         },
         taken,
         seatIds,
