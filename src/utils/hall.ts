@@ -13,6 +13,7 @@ const ROW_GAP = 8;
 
 export const SEAT_MAP_EXTRA = 190;
 export const MAX_FIT_ZOOM = 1.4;
+export const STUB_BAR = 130;
 
 /** Width of the seat grid at 100%, matching SeatMap's CSS. */
 export function hallWidth(layout: HallLayout) {

@@ -11,7 +11,7 @@ import { useSeatMap } from '@/hooks/useSeats';
 import { useAuthStore } from '@/store/auth.store';
 import { useBookingStore } from '@/store/booking.store';
 import { formatDay, formatTime } from '@/utils/format';
-import { MAX_FIT_ZOOM, MAX_SEATS, SEAT_MAP_EXTRA, hallHeight, hallWidth } from '@/utils/hall';
+import { MAX_FIT_ZOOM, MAX_SEATS, SEAT_MAP_EXTRA, STUB_BAR, hallHeight, hallWidth } from '@/utils/hall';
 import OrderStub, { type SeatGroup } from './OrderStub/OrderStub';
 import SeatLegend from './SeatLegend/SeatLegend';
 import SeatMap from './SeatMap/SeatMap';
@@ -24,16 +24,15 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const router = useRouter();
     const user = useAuthStore((s) => s.user);
     const guest = !user;
-    const { selection, setSelection } = useBookingStore();
+    const setSelection = useBookingStore((s) => s.setSelection);
 
     const { data: map, isPending } = useSeatMap(sessionId);
     const { data: unpaid } = useUnpaidOrder(!guest);
-    const { data: orders } = useOrders();
+    const { data: orders } = useOrders(!guest);
     const createOrder = useCreateOrder();
     const cancelOrder = useCancelOrder();
 
-    // Seats picked before logging in come back after the redirect
-    const [selected, setSelected] = useState<string[]>(() => (selection?.sessionId === sessionId ? selection.seats : []));
+    const [selected, setSelected] = useState<string[]>([]);
     const [zoom, setZoom] = useState<number | null>(null);
     const [modalClosed, setModalClosed] = useState(false);
     const [liveCount, setLiveCount] = useState(0);
@@ -46,7 +45,8 @@ export default function Seats({ sessionId }: { sessionId: string }) {
         const measure = () => {
             const rect = node.getBoundingClientRect();
             const scale = rect.width / node.clientWidth || 1;
-            setSpace({ width: node.clientWidth, height: (window.innerHeight - rect.top - window.scrollY) / scale - SEAT_MAP_EXTRA });
+            const bar = window.matchMedia('(max-width: 1099px)').matches ? STUB_BAR : 0;
+            setSpace({ width: node.clientWidth, height: (window.innerHeight - rect.top - window.scrollY) / scale - SEAT_MAP_EXTRA - bar });
         };
         measure();
         const observer = new ResizeObserver(measure);
@@ -70,13 +70,20 @@ export default function Seats({ sessionId }: { sessionId: string }) {
         if (!map) return;
         const prev = knownTaken.current;
         knownTaken.current = new Set(map.taken);
-        if (!prev) return;
+        if (!prev) {
+            const held = useBookingStore.getState().selection;
+            if (held?.sessionId !== sessionId) return;
+            const free = held.seats.filter((id) => !map.taken.includes(id) && id in map.seatIds);
+            setSelected(free);
+            if (free.length < held.seats.length) setLiveCount(held.seats.length - free.length);
+            return;
+        }
         const fresh = map.taken.filter((id) => !prev.has(id));
         if (fresh.length) {
             setLiveCount((n) => n + fresh.length);
             setSelected((s) => s.filter((id) => !fresh.includes(id)));
         }
-    }, [map]);
+    }, [map, sessionId]);
 
     if (isPending) {
         return (
@@ -113,7 +120,10 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const total = layout.rows.reduce((n, r) => n + r.seats.length, 0);
     const free = total - taken.size;
 
+    const started = new Date(map.startsAt).getTime() <= Date.now();
+
     const toggle = (id: string) => {
+        if (started) return;
         createOrder.reset();
         const full = !selected.includes(id) && selected.length >= MAX_SEATS;
         // A 7th seat is not added silently: say why
@@ -159,6 +169,11 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                             premiumCents={map.premiumCents}
                             onToggle={toggle}
                         />
+                        {started && (
+                            <Notice tone="warning">
+                                This session has already started. <Link href={`/movies/${map.movieId}`}>Pick another time</Link>
+                            </Notice>
+                        )}
                         {conflictMessage && <Notice tone="danger">{conflictMessage} Pick another one.</Notice>}
                         {limitHit && <Notice tone="warning">You can pick up to {MAX_SEATS} seats in one order.</Notice>}
                         {liveCount > 0 && (
