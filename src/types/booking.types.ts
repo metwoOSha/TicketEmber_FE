@@ -10,8 +10,6 @@ export type HallLayout = {
     premiumLabel: string;
     /** Big halls get zoom controls */
     big: boolean;
-    /** Default zoom for big halls so the whole hall fits */
-    fitZoom: number;
 };
 
 export type SeatMap = {

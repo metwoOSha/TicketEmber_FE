@@ -18,7 +18,7 @@ type Props = {
 export default function SeatMap({ layout, taken, selected, flashing, zoom, standardCents, premiumCents, onToggle }: Props) {
     const cols = Math.max(...layout.rows.map((r) => r.seats.length));
     // Screen arc is as wide as the widest row
-    const screenWidth = Math.round(cols * 38 * 0.9);
+    const screenWidth = Math.round(cols * 38 * 0.9 * zoom);
 
     return (
         <div className={cls.wrap}>

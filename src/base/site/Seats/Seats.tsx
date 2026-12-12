@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { notFound, useRouter } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Notice from '@/components/Notice/Notice';
 import { ApiError } from '@/api/http';
@@ -11,7 +11,7 @@ import { useSeatMap } from '@/hooks/useSeats';
 import { useAuthStore } from '@/store/auth.store';
 import { useBookingStore } from '@/store/booking.store';
 import { formatDay, formatTime } from '@/utils/format';
-import { MAX_SEATS } from '@/utils/hall';
+import { MAX_SEATS, SEAT_MAP_EXTRA, hallHeight, hallWidth } from '@/utils/hall';
 import OrderStub, { type SeatGroup } from './OrderStub/OrderStub';
 import SeatLegend from './SeatLegend/SeatLegend';
 import SeatMap from './SeatMap/SeatMap';
@@ -38,6 +38,24 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const [liveCount, setLiveCount] = useState(0);
     const [limitHit, setLimitHit] = useState(false);
     const knownTaken = useRef<Set<string> | null>(null);
+    const [space, setSpace] = useState({ width: 0, height: 0 });
+
+    const bodyRef = useCallback((node: HTMLDivElement | null) => {
+        if (!node) return;
+        const measure = () => {
+            const rect = node.getBoundingClientRect();
+            const scale = rect.width / node.clientWidth || 1;
+            setSpace({ width: node.clientWidth, height: (window.innerHeight - rect.top - window.scrollY) / scale - SEAT_MAP_EXTRA });
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(node);
+        window.addEventListener('resize', measure);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', measure);
+        };
+    }, []);
 
     const layout = map?.layout ?? null;
     const taken = useMemo(() => new Set(map?.taken ?? []), [map]);
@@ -83,7 +101,8 @@ export default function Seats({ sessionId }: { sessionId: string }) {
         createOrder.error instanceof ApiError && createOrder.error.status === 409 ? (selected.find((id) => taken.has(id)) ?? null) : null;
     const conflictMessage = createOrder.error instanceof ApiError && createOrder.error.status === 409 ? createOrder.error.message : null;
 
-    const fitZoom = layout.fitZoom;
+    const fit = Math.min(space.width / hallWidth(layout), space.height / hallHeight(layout));
+    const fitZoom = space.width ? Math.min(2, Math.max(0.4, Math.floor(fit * 20) / 20)) : 1;
     const currentZoom = zoom ?? fitZoom;
     const total = layout.rows.reduce((n, r) => n + r.seats.length, 0);
     const free = total - taken.size;
@@ -122,7 +141,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                         </span>
                     </div>
 
-                    <div className={cls.body}>
+                    <div ref={bodyRef} className={cls.body}>
                         <SeatMap
                             layout={layout}
                             taken={taken}

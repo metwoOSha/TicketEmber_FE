@@ -17,7 +17,6 @@ type SeatMapResponse = {
 
 const ROW_NAMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const BIG_HALL_SEATS = 150;
-const BIG_HALL_ZOOM = 0.8;
 
 function toSeatMap(res: SeatMapResponse): SeatMap {
     const taken: string[] = [];
@@ -63,7 +62,6 @@ function toSeatMap(res: SeatMapResponse): SeatMap {
             rows,
             premiumLabel: types.has('SOFA') && !types.has('PREMIUM') ? 'Sofa' : 'Premium',
             big,
-            fitZoom: big ? BIG_HALL_ZOOM : 1,
         },
         taken,
         seatIds,
