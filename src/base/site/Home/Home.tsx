@@ -12,10 +12,9 @@ import MovieList from './MovieList/MovieList';
 import MovieListSkeleton from './MovieList/MovieListSkeleton';
 import cls from './Home.module.css';
 
-const DAYS = getNextDays(6);
-
 export default function Home() {
-    const [day, setDay] = useState(DAYS[0]);
+    const [days] = useState(() => getNextDays(6));
+    const [day, setDay] = useState(days[0]);
     const { data: movies, isPending, isError } = useMovies(day);
     const hasMovies = !!movies && movies.length > 0;
     const compact = useMediaQuery('(max-width: 1099px)');
@@ -25,7 +24,7 @@ export default function Home() {
             {isError && <p className={cls.text}>Could not load movies. Try again in a minute.</p>}
             {movies?.length === 0 && (
                 <>
-                    <h1 className={cls.title}>{day === DAYS[0] ? 'No showtimes today' : `No showtimes on ${formatDayLabel(day)}`}</h1>
+                    <h1 className={cls.title}>{day === days[0] ? 'No showtimes today' : `No showtimes on ${formatDayLabel(day)}`}</h1>
                     <p className={cls.text}>Pick another day or see what opens soon.</p>
                     <Button variant="ghost" size="md" href="/coming-soon">
                         Coming soon
@@ -40,7 +39,7 @@ export default function Home() {
             <div className={cls.compact}>
                 <h1 className={cls.heading}>Now showing</h1>
                 <div className={cls.dayScroll}>
-                    <DayPicker days={DAYS} value={day} onChange={setDay} />
+                    <DayPicker days={days} value={day} onChange={setDay} />
                 </div>
                 {isPending ? <MovieListSkeleton /> : hasMovies ? <MovieList movies={movies} /> : empty}
             </div>
@@ -61,7 +60,7 @@ export default function Home() {
                 empty
             )}
             <div className={cls.bar}>
-                <DayPicker days={DAYS} value={day} onChange={setDay} />
+                <DayPicker days={days} value={day} onChange={setDay} />
                 {hasMovies && <span className={cls.hint}>HOVER A POSTER TO PICK A SESSION</span>}
             </div>
         </div>
