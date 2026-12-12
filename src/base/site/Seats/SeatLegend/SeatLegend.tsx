@@ -2,9 +2,9 @@ import clsx from 'clsx';
 import { formatMoney } from '@/utils/format';
 import cls from './SeatLegend.module.css';
 
-type Props = { premiumLabel: string; standardCents: number; premiumCents: number; free: number; total: number };
+type Props = { premiumLabel: string; hasOwned: boolean; standardCents: number; premiumCents: number; free: number; total: number };
 
-export default function SeatLegend({ premiumLabel, standardCents, premiumCents, free, total }: Props) {
+export default function SeatLegend({ premiumLabel, hasOwned, standardCents, premiumCents, free, total }: Props) {
     return (
         <>
             <div className={cls.legend}>
@@ -18,8 +18,14 @@ export default function SeatLegend({ premiumLabel, standardCents, premiumCents, 
                 </span>
                 <span>
                     <i className={clsx(cls.dot, cls.mine)} />
-                    Your seat
+                    Selected
                 </span>
+                {hasOwned && (
+                    <span>
+                        <i className={clsx(cls.dot, cls.owned)} />
+                        Your ticket
+                    </span>
+                )}
                 <span>
                     <i className={clsx(cls.dot, cls.taken)} />
                     Taken

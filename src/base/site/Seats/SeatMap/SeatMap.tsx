@@ -6,6 +6,7 @@ import cls from './SeatMap.module.css';
 type Props = {
     layout: HallLayout;
     taken: Set<string>;
+    owned: Set<string>;
     selected: string[];
     /** Seat that was lost to someone else: flashes red */
     flashing: string | null;
@@ -15,7 +16,7 @@ type Props = {
     onToggle: (id: string) => void;
 };
 
-export default function SeatMap({ layout, taken, selected, flashing, zoom, standardCents, premiumCents, onToggle }: Props) {
+export default function SeatMap({ layout, taken, owned, selected, flashing, zoom, standardCents, premiumCents, onToggle }: Props) {
     const cols = Math.max(...layout.rows.map((r) => r.seats.length));
     // Screen arc is as wide as the widest row
     const screenWidth = Math.round(cols * 38 * 0.9 * zoom);
@@ -42,6 +43,7 @@ export default function SeatMap({ layout, taken, selected, flashing, zoom, stand
                             <div className={cls.seats}>
                                 {row.seats.map((seat) => {
                                     const isTaken = taken.has(seat.id);
+                                    const isOwned = owned.has(seat.id);
                                     const isSelected = selected.includes(seat.id);
                                     const price = formatMoney(seat.kind === 'premium' ? premiumCents : standardCents);
                                     return (
@@ -51,18 +53,19 @@ export default function SeatMap({ layout, taken, selected, flashing, zoom, stand
                                                 type="button"
                                                 disabled={isTaken}
                                                 aria-pressed={isSelected}
-                                                aria-label={`Row ${seat.row}, seat ${seat.num}, ${isTaken ? 'taken' : `${seat.kind}, ${price}`}`}
+                                                aria-label={`Row ${seat.row}, seat ${seat.num}, ${isOwned ? 'your ticket' : isTaken ? 'taken' : `${seat.kind}, ${price}`}`}
                                                 className={clsx(
                                                     cls.seat,
                                                     seat.kind === 'premium' && cls.premium,
                                                     seat.wide && cls.wide,
                                                     isTaken && cls.taken,
+                                                    isOwned && cls.owned,
                                                     isSelected && cls.selected,
                                                     flashing === seat.id && cls.flash
                                                 )}
                                                 onClick={() => onToggle(seat.id)}
                                             >
-                                                {isTaken ? '' : seat.num}
+                                                {isTaken && !isOwned ? '' : seat.num}
                                             </button>
                                         </span>
                                     );

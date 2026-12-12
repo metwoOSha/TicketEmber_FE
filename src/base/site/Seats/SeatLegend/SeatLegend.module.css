@@ -28,6 +28,11 @@
     background: var(--color-accent);
 }
 
+.owned {
+    border-color: var(--color-accent);
+    background: rgb(139 123 255 / 0.18);
+}
+
 .taken {
     border-color: var(--color-seat-taken-border);
     background: var(--color-seat-taken);

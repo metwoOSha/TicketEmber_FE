@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Notice from '@/components/Notice/Notice';
 import { ApiError } from '@/api/http';
-import { useCancelOrder, useCreateOrder, useUnpaidOrder } from '@/hooks/useOrders';
+import { useCancelOrder, useCreateOrder, useOrders, useUnpaidOrder } from '@/hooks/useOrders';
 import { useSeatMap } from '@/hooks/useSeats';
 import { useAuthStore } from '@/store/auth.store';
 import { useBookingStore } from '@/store/booking.store';
@@ -28,6 +28,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
 
     const { data: map, isPending } = useSeatMap(sessionId);
     const { data: unpaid } = useUnpaidOrder(!guest);
+    const { data: orders } = useOrders();
     const createOrder = useCreateOrder();
     const cancelOrder = useCancelOrder();
 
@@ -59,6 +60,10 @@ export default function Seats({ sessionId }: { sessionId: string }) {
 
     const layout = map?.layout ?? null;
     const taken = useMemo(() => new Set(map?.taken ?? []), [map]);
+    const owned = useMemo(
+        () => new Set((orders ?? []).filter((o) => o.status === 'paid' && o.sessionId === sessionId).flatMap((o) => o.seats)),
+        [orders, sessionId]
+    );
 
     // Seats that others took while we were looking: drop them from our pick and show a note
     useEffect(() => {
@@ -146,6 +151,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                         <SeatMap
                             layout={layout}
                             taken={taken}
+                            owned={owned}
                             selected={selected}
                             flashing={conflictSeat}
                             zoom={currentZoom}
@@ -163,6 +169,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                         {needsZoom && <ZoomControls zoom={currentZoom} fit={fitZoom} onChange={setZoom} />}
                         <SeatLegend
                             premiumLabel={layout.premiumLabel}
+                            hasOwned={owned.size > 0}
                             standardCents={map.standardCents}
                             premiumCents={map.premiumCents}
                             free={free}
