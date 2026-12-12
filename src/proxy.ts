@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
 
     if (!access && !hasRefresh) {
         const url = new URL('/login', request.url);
-        url.searchParams.set('next', request.nextUrl.pathname);
+        url.searchParams.set('next', request.nextUrl.pathname + request.nextUrl.search);
         return NextResponse.redirect(url);
     }
 
@@ -42,5 +42,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/admin/:path*', '/my-tickets/:path*', '/settings/:path*', '/tickets/:path*', '/checkout/:path*'],
+    matcher: ['/admin/:path*', '/my-tickets/:path*', '/settings/:path*', '/tickets/:path*', '/checkout/:path*', '/result/:path*'],
 };

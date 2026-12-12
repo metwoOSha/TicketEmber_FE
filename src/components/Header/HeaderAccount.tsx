@@ -1,18 +1,18 @@
 'use client';
 
-import dayjs from 'dayjs';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import TicketStub from '@/components/TicketStub/TicketStub';
 import { useLogout } from '@/hooks/useAuth';
 import { useOrders } from '@/hooks/useOrders';
+import { isUpcoming } from '@/utils/orders';
 import { useAuthStore } from '@/store/auth.store';
 import cls from './HeaderAccount.module.css';
 
 /** Right side of the header: "LOG IN →" for guests, "NAME | 02" (active tickets) when logged in. */
 export default function HeaderAccount() {
     const user = useAuthStore((s) => s.user);
-    const { data: orders } = useOrders();
+    const { data: orders } = useOrders(!!user);
     const logout = useLogout();
     const [open, setOpen] = useState(false);
     const box = useRef<HTMLDivElement>(null);
@@ -35,9 +35,7 @@ export default function HeaderAccount() {
 
     if (!user) return <TicketStub href="/login" label="LOG IN" extra="→" ariaLabel="Log in" />;
 
-    const active = (orders ?? []).filter(
-        (o) => (o.status === 'paid' || o.status === 'pending') && dayjs(o.startsAt).isAfter(dayjs())
-    ).length;
+    const active = (orders ?? []).filter(isUpcoming).length;
 
     return (
         <div ref={box} className={cls.account}>

@@ -14,8 +14,8 @@ export function useOrder(id: string, { waitForPayment = false } = {}) {
     });
 }
 
-export function useOrders() {
-    return useQuery({ queryKey: ['orders'], queryFn: getOrders });
+export function useOrders(enabled = true) {
+    return useQuery({ queryKey: ['orders'], queryFn: getOrders, enabled });
 }
 
 export function useUnpaidOrder(enabled = true) {
@@ -29,6 +29,7 @@ export function useCreateOrder() {
         mutationFn: createOrder,
         onSuccess: (order) => {
             void queryClient.invalidateQueries({ queryKey: ['unpaid-order'] });
+            void queryClient.invalidateQueries({ queryKey: ['orders'] });
             router.push(`/checkout/${order.id}`);
         },
     });
