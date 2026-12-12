@@ -2,6 +2,7 @@ import Logo from '@/components/Logo/Logo';
 import NavLink from '@/components/NavLink/NavLink';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import HeaderAccount from './HeaderAccount';
+import MobileNav from './MobileNav';
 import cls from './Header.module.css';
 
 const NAV = [
@@ -28,6 +29,9 @@ export default function Header() {
             </div>
             <div className={cls.account}>
                 <HeaderAccount />
+            </div>
+            <div className={cls.side}>
+                <MobileNav nav={NAV} />
             </div>
         </header>
     );
