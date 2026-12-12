@@ -1,5 +1,6 @@
 import type { Movie, MovieDetails, MovieWithSessions, Session } from '@/types/movie.types';
 import { ApiError, get } from '@/api/http';
+import { formatDay } from '@/utils/format';
 
 type MovieResponse = Omit<MovieDetails, 'info'>;
 
@@ -7,6 +8,7 @@ const languages = new Intl.DisplayNames(['en'], { type: 'language' });
 
 function movieInfo(movie: MovieResponse): MovieDetails['info'] {
     const info = [
+        { label: 'RELEASE', value: movie.status === 'soon' && movie.opensAt ? formatDay(movie.opensAt) : '' },
         { label: 'ORIGINAL TITLE', value: movie.title },
         { label: 'LANGUAGE', value: languages.of(movie.originalLanguage) ?? movie.originalLanguage },
         { label: 'YEAR', value: movie.year ? String(movie.year) : '' },

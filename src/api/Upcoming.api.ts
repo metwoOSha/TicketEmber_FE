@@ -26,6 +26,7 @@ export async function getUpcoming(): Promise<UpcomingMovie[]> {
             kicker: reRelease ? 'BACK IN CINEMAS' : 'RELEASE',
             releaseDate: movie.opensAt ?? movie.releaseDate,
             tint: movie.tint,
+            posterPath: movie.posterPath,
         };
     });
 }

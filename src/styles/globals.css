@@ -215,11 +215,10 @@ svg {
     --header-height: 112px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
     :root {
-        /* Second row with search and links */
-        --header-bar: calc(26px * 2 + 42px + 14px + 34px);
-        --header-height: 150px;
+        --header-bar: calc(16px * 2 + 44px);
+        --header-height: 92px;
     }
 }
 

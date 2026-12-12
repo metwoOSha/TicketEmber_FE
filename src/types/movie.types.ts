@@ -31,6 +31,8 @@ export type MovieWithSessions = Movie & { sessions: Session[] };
 export type CastMember = { name: string; role: string; profilePath: string | null };
 
 export type MovieDetails = Movie & {
+    status: 'now' | 'soon' | 'archived';
+    opensAt: string | null;
     year: number | null;
     ageRating: string | null;
     director: string | null;
@@ -56,6 +58,7 @@ export type UpcomingMovie = {
     /** ISO date, null while it is not announced */
     releaseDate: string | null;
     tint: [string, string];
+    posterPath: string | null;
 };
 
 export type SearchHit = {

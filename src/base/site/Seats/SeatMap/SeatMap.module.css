@@ -5,13 +5,35 @@
 }
 
 .screen {
+    position: relative;
     max-width: 100%;
     height: 42px;
     border-top: 3px solid var(--color-text);
     border-radius: 50% / 100% 100% 0 0;
-    box-shadow: 0 -12px 60px rgb(150 140 255 / 0.6);
     background: linear-gradient(to bottom, rgb(150 140 255 / 0.2), transparent);
     animation: screen-in 1.1s var(--ease-out) both;
+}
+
+.screen::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: -25%;
+    right: -25%;
+    height: var(--hall-height);
+    background: conic-gradient(
+        at 50% calc(-1 * var(--screen-width)),
+        transparent 153.4deg,
+        rgb(150 140 255 / 0.14) 159deg,
+        rgb(150 140 255 / 0.14) 201deg,
+        transparent 206.6deg
+    );
+    mask-image:
+        linear-gradient(to bottom, #000, rgb(0 0 0 / 0.55) 25%, rgb(0 0 0 / 0.25) 60%, transparent),
+        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+    transition: height 0.5s var(--ease-out);
+    pointer-events: none;
 }
 
 .screenLabel {
