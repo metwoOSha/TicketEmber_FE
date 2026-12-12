@@ -9,13 +9,11 @@
     height: 100%;
 }
 
-/* Hovering the row dims every column; the hovered one grows and lights up */
 .row:hover > * {
-    filter: brightness(0.2) saturate(0.6);
+    filter: brightness(0.45) saturate(0.8);
 }
 
 .row > *:hover {
-    flex-grow: 2.6;
     filter: none;
 }
 
