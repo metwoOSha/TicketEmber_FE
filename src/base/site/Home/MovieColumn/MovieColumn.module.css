@@ -199,36 +199,3 @@
         transform: none;
     }
 }
-
-@media (max-width: 900px) {
-    /* Mobile: columns stack, sessions always visible; a column grows with its sessions instead of
-       pushing the text up under the header */
-    .col {
-        flex: none;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 70vh;
-    }
-
-    .col:first-child {
-        padding-top: var(--header-height);
-    }
-
-    .info {
-        position: relative;
-    }
-
-    .more {
-        grid-template-rows: 1fr;
-        opacity: 1;
-    }
-
-    .moreInner {
-        transform: none;
-    }
-
-    .sessions {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    }
-}
