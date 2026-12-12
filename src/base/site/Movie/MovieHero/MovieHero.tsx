@@ -11,6 +11,7 @@ export default function MovieHero({ movie, onTrailer }: Props) {
     const backdrop = tmdbImage(movie.backdropPath, 'w1280');
     const poster = tmdbImage(movie.posterPath, 'w500');
     const [tint1, tint2] = movie.tint;
+    const soon = movie.status === 'soon';
 
     return (
         <section className={cls.hero}>
@@ -20,11 +21,11 @@ export default function MovieHero({ movie, onTrailer }: Props) {
                     <div className={cls.backdropShade} />
                 </div>
             )}
-            <Link href="/" className={cls.back}>
-                ← All movies
+            <Link href={soon ? '/coming-soon' : '/'} className={cls.back}>
+                {soon ? '← Coming soon' : '← All movies'}
             </Link>
             <div className={cls.text}>
-                <span className={cls.eyebrow}>NOW SHOWING</span>
+                <span className={cls.eyebrow}>{soon ? 'COMING SOON' : 'NOW SHOWING'}</span>
                 <h1 className={cls.title}>{movie.title}</h1>
                 <div className={cls.meta}>
                     <span>{formatDuration(movie.durationMin)}</span>
@@ -46,7 +47,7 @@ export default function MovieHero({ movie, onTrailer }: Props) {
                             <span>{movie.genres.join(', ')}</span>
                         </>
                     )}
-                    {movie.rating !== null && (
+                    {!!movie.rating && (
                         <>
                             <i>·</i>
                             <span className={cls.rating}>★ TMDB {movie.rating.toFixed(1)}</span>
