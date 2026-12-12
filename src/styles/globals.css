@@ -142,6 +142,7 @@
 }
 
 html {
+    zoom: var(--zoom);
     -webkit-text-size-adjust: 100%;
     /* Always reserve the scrollbar's space, so the page doesn't shift when scroll appears or gets locked by a modal */
     scrollbar-gutter: stable;
@@ -149,7 +150,7 @@ html {
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: var(--screen-h);
     background: var(--color-page);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -209,10 +210,42 @@ svg {
 
 /* Layout tokens */
 :root {
+    --zoom: 1;
+    --screen-h: calc(100vh / var(--zoom));
     --page-padding: clamp(16px, 5vw, 64px);
     /* The header's solid bar (catches the pointer) and the space pages leave for the whole header */
     --header-bar: calc(26px * 2 + 42px);
     --header-height: 112px;
+}
+
+@media (min-width: 2200px) {
+    :root {
+        --zoom: 1.15;
+    }
+}
+
+@media (min-width: 2500px) {
+    :root {
+        --zoom: 1.33;
+    }
+}
+
+@media (min-width: 3000px) {
+    :root {
+        --zoom: 1.5;
+    }
+}
+
+@media (min-width: 3400px) {
+    :root {
+        --zoom: 1.75;
+    }
+}
+
+@media (min-width: 3800px) {
+    :root {
+        --zoom: 2;
+    }
 }
 
 @media (max-width: 767px) {

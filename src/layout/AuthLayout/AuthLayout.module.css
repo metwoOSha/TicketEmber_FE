@@ -2,7 +2,7 @@
     position: relative;
     display: grid;
     grid-template-columns: 56fr 44fr;
-    min-height: 100vh;
+    min-height: var(--screen-h);
     overflow: hidden;
 }
 

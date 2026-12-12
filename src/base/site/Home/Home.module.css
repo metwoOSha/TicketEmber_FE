@@ -1,6 +1,6 @@
 .home {
     position: relative;
-    height: 100vh;
+    height: var(--screen-h);
     min-height: 640px;
 }
 
