@@ -22,3 +22,9 @@
 .active:hover {
     color: var(--color-accent);
 }
+
+@media (max-width: 767px) {
+    .day {
+        min-height: 44px;
+    }
+}

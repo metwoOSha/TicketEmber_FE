@@ -195,6 +195,7 @@
     }
 
     .cta {
+        min-height: 44px;
         margin-top: var(--space-2);
     }
 }
