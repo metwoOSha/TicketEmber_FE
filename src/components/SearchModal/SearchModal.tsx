@@ -42,8 +42,8 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
         };
     }, []);
 
-    const open = (hit: SearchHit, comingSoon: boolean) => {
-        router.push(comingSoon ? '/coming-soon' : `/movies/${hit.id}`);
+    const open = (hit: SearchHit) => {
+        router.push(`/movies/${hit.id}`);
         onClose();
     };
 
@@ -55,11 +55,11 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
             e.preventDefault();
             setActive((i) => Math.max(i - 1, 0));
         } else if (e.key === 'Enter' && hits[active]) {
-            open(hits[active], active >= nowCount);
+            open(hits[active]);
         }
     };
 
-    const renderGroup = (title: string, items: SearchHit[], offset: number, comingSoon: boolean) =>
+    const renderGroup = (title: string, items: SearchHit[], offset: number) =>
         items.length > 0 && (
             <>
                 <div className={cls.group}>{title}</div>
@@ -71,7 +71,7 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
                             type="button"
                             className={clsx(cls.hit, offset + i === active && cls.active)}
                             onMouseEnter={() => setActive(offset + i)}
-                            onClick={() => open(hit, comingSoon)}
+                            onClick={() => open(hit)}
                         >
                             <span className={cls.thumb} style={{ background: `linear-gradient(170deg, ${hit.tint[0]}, #050507)` }}>
                                 {poster && <img src={poster} alt="" />}
@@ -128,8 +128,8 @@ export default function SearchModal({ initialQuery = '', onClose }: Props) {
                     />
                     <span className={cls.esc}>ESC</span>
                 </div>
-                {renderGroup('NOW SHOWING', data?.nowShowing ?? [], 0, false)}
-                {renderGroup('COMING SOON', data?.comingSoon ?? [], nowCount, true)}
+                {renderGroup('NOW SHOWING', data?.nowShowing ?? [], 0)}
+                {renderGroup('COMING SOON', data?.comingSoon ?? [], nowCount)}
                 {hasQuery && data && hits.length === 0 && (
                     <div className={cls.empty}>
                         <div className={cls.emptyTitle}>No films match &quot;{query}&quot;</div>
