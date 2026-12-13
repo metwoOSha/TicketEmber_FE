@@ -5,15 +5,18 @@
 }
 
 .row {
+    --open: max(calc(140cqw / (var(--cols) + 0.4)), 380px);
     display: flex;
     height: 100%;
+    container-type: inline-size;
 }
 
 .row:hover > * {
-    filter: brightness(0.45) saturate(0.8);
+    filter: brightness(0.5) saturate(0.8);
 }
 
 .row > *:hover {
+    flex: 0 0 var(--open);
     filter: none;
 }
 
