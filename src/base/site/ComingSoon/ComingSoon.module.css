@@ -43,7 +43,8 @@
         transform 0.6s var(--ease-out);
 }
 
-.card:hover .image {
+.poster:hover .image,
+.card:focus-visible .image {
     transform: scale(1.03);
 }
 
@@ -52,11 +53,18 @@
 }
 
 .name {
+    width: fit-content;
     margin-top: var(--space-4);
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 22px;
     letter-spacing: -0.01em;
+    transition: color 0.3s;
+}
+
+.name:hover,
+.card:focus-visible .name {
+    color: var(--color-accent-label);
 }
 
 .meta {
