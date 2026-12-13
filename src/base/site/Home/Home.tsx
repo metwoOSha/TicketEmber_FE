@@ -41,7 +41,7 @@ export default function Home() {
                 <div className={cls.dayScroll}>
                     <DayPicker days={days} value={day} onChange={setDay} />
                 </div>
-                {isPending ? <MovieListSkeleton /> : hasMovies ? <MovieList movies={movies} /> : empty}
+                {isPending ? <MovieListSkeleton /> : hasMovies ? <MovieList movies={movies} day={day} /> : empty}
             </div>
         );
     }
@@ -53,7 +53,7 @@ export default function Home() {
             ) : hasMovies ? (
                 <div className={cls.row} style={{ '--cols': movies.length } as CSSProperties}>
                     {movies.map((movie, i) => (
-                        <MovieColumn key={movie.id} movie={movie} index={i} />
+                        <MovieColumn key={movie.id} movie={movie} day={day} index={i} />
                     ))}
                 </div>
             ) : (

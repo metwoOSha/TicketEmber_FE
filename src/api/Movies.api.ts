@@ -19,7 +19,8 @@ function movieInfo(movie: MovieResponse): MovieDetails['info'] {
 }
 
 export async function getMovies(date: string): Promise<MovieWithSessions[]> {
-    return get<MovieWithSessions[]>(`/movies/showing?date=${date}`);
+    const movies = await get<MovieWithSessions[]>(`/movies/showing?date=${date}`);
+    return movies.map((movie) => ({ ...movie, sessionsDate: movie.sessionsDate ?? (movie.sessions.length ? date : null) }));
 }
 
 export async function getMovie(id: string): Promise<MovieDetails | null> {

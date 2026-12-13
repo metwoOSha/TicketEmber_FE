@@ -2,15 +2,17 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import type { MovieWithSessions } from '@/types/movie.types';
 import { tmdbImage } from '@/utils/tmdb';
+import { sessionsNote } from '@/utils/days';
 import { formatDuration, formatPriceRange, formatTime } from '@/utils/format';
 import cls from './MovieColumn.module.css';
 
-type Props = { movie: MovieWithSessions; index: number };
+type Props = { movie: MovieWithSessions; day: string; index: number };
 
 /** One poster column. Grows on hover and reveals the sessions. */
-export default function MovieColumn({ movie, index }: Props) {
+export default function MovieColumn({ movie, day, index }: Props) {
     const poster = tmdbImage(movie.posterPath, 'w780');
     const [tint1, tint2] = movie.tint;
+    const note = sessionsNote(day, movie.sessionsDate);
 
     return (
         <div className={cls.col} style={{ animationDelay: `${index * 0.08}s` }}>
@@ -46,6 +48,12 @@ export default function MovieColumn({ movie, index }: Props) {
                 {movie.rating !== null && <div className={cls.rating}>★ {movie.rating.toFixed(1)}</div>}
                 <div className={cls.more}>
                     <div className={cls.moreInner}>
+                        {note && (
+                            <div className={cls.when}>
+                                <span className={cls.why}>{note.why}</span>
+                                {note.next && <span className={cls.next}>{note.next}</span>}
+                            </div>
+                        )}
                         <div className={cls.sessions}>
                             {movie.sessions.map((s, i) => (
                                 <Link key={s.id} href={`/seats/${s.id}`} className={cls.session} style={{ '--i': i } as CSSProperties}>
