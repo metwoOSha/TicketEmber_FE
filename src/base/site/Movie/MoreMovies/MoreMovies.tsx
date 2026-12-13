@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import NavLink from '@/components/NavLink/NavLink';
 import SectionTitle from '@/components/SectionTitle/SectionTitle';
@@ -25,7 +26,7 @@ export default function MoreMovies({ excludeId }: { excludeId: string }) {
                     MORE NOW SHOWING
                 </SectionTitle>
             </div>
-            <div className={cls.row}>
+            <div className={cls.row} style={{ '--cols': movies.length } as CSSProperties}>
                 {movies.map((movie) => {
                     const poster = tmdbImage(movie.posterPath, 'w500');
                     return (
