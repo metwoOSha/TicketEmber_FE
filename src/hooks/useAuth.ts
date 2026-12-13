@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { forgotPassword, login, logout, register, resetPassword } from '@/api/Auth.api';
 import { useAuthStore } from '@/store/auth.store';
@@ -51,11 +51,13 @@ export function useResetPassword() {
 
 export function useLogout() {
     const router = useRouter();
+    const queryClient = useQueryClient();
     const setUser = useAuthStore((s) => s.setUser);
     return useMutation({
         mutationFn: logout,
         onSuccess: () => {
             setUser(null);
+            queryClient.clear();
             router.push('/');
         },
     });

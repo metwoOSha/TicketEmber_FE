@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import type { MovieWithSessions } from '@/types/movie.types';
 import { tmdbImage } from '@/utils/tmdb';
@@ -46,12 +47,13 @@ export default function MovieColumn({ movie, index }: Props) {
                 <div className={cls.more}>
                     <div className={cls.moreInner}>
                         <div className={cls.sessions}>
-                            {movie.sessions.map((s) => (
-                                <Link key={s.id} href={`/seats/${s.id}`} className={cls.session}>
+                            {movie.sessions.map((s, i) => (
+                                <Link key={s.id} href={`/seats/${s.id}`} className={cls.session} style={{ '--i': i } as CSSProperties}>
                                     <span className={cls.time}>{formatTime(s.startsAt)}</span>
                                     <span className={cls.sub}>
                                         {s.format} · {s.language}
                                     </span>
+                                    <span className={cls.arrow}>→</span>
                                     <span className={cls.muted}>
                                         {s.hall} · from {formatPriceRange(s.priceFromCents, s.priceToCents)}
                                     </span>

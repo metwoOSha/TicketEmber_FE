@@ -38,11 +38,15 @@ export default function ResetForm({ token }: { token: string }) {
                 {...register('repeatPassword')}
             />
             <PasswordStrength password={password} />
-            {error && <p className={cls.error}>{error.message}</p>}
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
                     Save password
                 </Button>
+                {error && (
+                    <p className={cls.error} role="alert">
+                        {error.message}
+                    </p>
+                )}
             </div>
         </form>
     );

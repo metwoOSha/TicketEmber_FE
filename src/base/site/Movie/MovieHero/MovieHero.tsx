@@ -63,7 +63,7 @@ export default function MovieHero({ movie, onTrailer }: Props) {
                     )}
                     <div>
                         <div className={cls.factLabel}>ORIGINAL LANGUAGE</div>
-                        <div className={cls.factValue}>{movie.originalLanguage}</div>
+                        <div className={cls.factValue}>{movie.originalLanguage.toUpperCase()}</div>
                     </div>
                 </div>
                 {movie.overview && <p className={cls.overview}>{movie.overview}</p>}

@@ -42,11 +42,15 @@ export default function RegisterForm() {
                     {...register('repeatPassword')}
                 />
             </div>
-            {error && <p className={cls.error}>{error.message}</p>}
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
                     {hasHold ? 'Create account and continue' : 'Create account'}
                 </Button>
+                {error && (
+                    <p className={cls.error} role="alert">
+                        {error.message}
+                    </p>
+                )}
             </div>
             <p className={cls.note}>Demo project: payments are fake, no real money. Use any email.</p>
         </form>

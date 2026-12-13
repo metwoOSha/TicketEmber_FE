@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { ApiError } from '@/api/http';
 import Button from '@/components/Button/Button';
 import Input from '@/components/Input/Input';
 import { useLogin } from '@/hooks/useAuth';
@@ -10,6 +11,10 @@ import { useBookingStore } from '@/store/booking.store';
 import cls from './Auth.module.css';
 import AuthTabs from './AuthTabs';
 import HoldNotice from './HoldNotice';
+
+function loginError(error: Error) {
+    return error instanceof ApiError && error.status === 401 ? 'Wrong email or password' : error.message;
+}
 
 export default function LoginForm() {
     const hasHold = useBookingStore((s) => !!s.selection);
@@ -34,11 +39,15 @@ export default function LoginForm() {
                     {...register('password')}
                 />
             </div>
-            {error && <p className={cls.error}>{error.message}</p>}
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
                     {hasHold ? 'Log in and continue' : 'Log in'}
                 </Button>
+                {error && (
+                    <p className={cls.error} role="alert">
+                        {loginError(error)}
+                    </p>
+                )}
             </div>
             <p className={cls.note}>Demo project: payments are fake, no real money. Use any email.</p>
         </form>

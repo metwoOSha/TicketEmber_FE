@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Button from '@/components/Button/Button';
 import DayPicker from '@/components/DayPicker/DayPicker';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -51,7 +51,7 @@ export default function Home() {
             {isPending ? (
                 <HomeSkeleton />
             ) : hasMovies ? (
-                <div className={cls.row}>
+                <div className={cls.row} style={{ '--cols': movies.length } as CSSProperties}>
                     {movies.map((movie, i) => (
                         <MovieColumn key={movie.id} movie={movie} index={i} />
                     ))}
