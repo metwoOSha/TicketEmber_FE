@@ -8,9 +8,12 @@ import Skeleton from '@/components/Skeleton/Skeleton';
 import Barcode from '@/components/TicketCard/Barcode';
 import TicketCard from '@/components/TicketCard/TicketCard';
 import { useCountdown } from '@/hooks/useCountdown';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useMovie } from '@/hooks/useMovies';
 import { useCancelOrder, useOrder, usePayOrder } from '@/hooks/useOrders';
-import { formatMoney } from '@/utils/format';
+import { formatDay, formatMoney, formatTime } from '@/utils/format';
 import { formatSeats } from '@/utils/hall';
+import { tmdbImage } from '@/utils/tmdb';
 import CheckoutSteps from './CheckoutSteps';
 import cls from './Checkout.module.css';
 
@@ -20,6 +23,8 @@ export default function Checkout({ id }: { id: string }) {
     const pay = usePayOrder();
     const cancel = useCancelOrder();
     const { clock, percent, expired } = useCountdown(order?.expiresAt);
+    const phone = useMediaQuery('(max-width: 767px)');
+    const { data: movie } = useMovie(order?.movieId ?? '', phone);
 
     // Done, expired or cancelled orders do not belong here
     useEffect(() => {
@@ -42,6 +47,75 @@ export default function Checkout({ id }: { id: string }) {
     if (!order) notFound();
 
     const busy = pay.isPending || cancel.isPending;
+    const payButton = (
+        <Button arrow loading={pay.isPending} disabled={busy} className={cls.pay} onClick={() => pay.mutate({ id })}>
+            Continue to payment
+        </Button>
+    );
+    const cancelButton = (
+        <button
+            type="button"
+            className={cls.link}
+            disabled={busy}
+            onClick={() => cancel.mutate(id, { onSuccess: () => router.push('/my-tickets') })}
+        >
+            Cancel order
+        </button>
+    );
+
+    if (phone) {
+        const poster = tmdbImage(movie?.posterPath ?? null, 'w185');
+        return (
+            <PageContainer>
+                <div className={cls.phone}>
+                    <div className={cls.hold}>
+                        <span>Seats held for you</span>
+                        <span className={cls.holdClock}>{clock}</span>
+                    </div>
+                    <div className={cls.head}>
+                        <span className={cls.label}>ORDER {order.code}</span>
+                        <h1 className={cls.headTitle}>Checkout</h1>
+                    </div>
+                    <div className={cls.film}>
+                        <span
+                            className={cls.thumb}
+                            style={{ background: `linear-gradient(170deg, ${order.tintColor}, var(--color-page))` }}
+                        >
+                            {poster && <img src={poster} alt="" />}
+                        </span>
+                        <span className={cls.filmInfo}>
+                            <span className={cls.filmName}>{order.movieTitle}</span>
+                            <span className={cls.filmWhen}>
+                                {formatDay(order.startsAt)} · {formatTime(order.startsAt)}
+                            </span>
+                            <span className={cls.filmHall}>{order.hall}</span>
+                        </span>
+                    </div>
+                    <div className={cls.row}>
+                        <span className={cls.rowLabel}>Seats</span>
+                        <span>{formatSeats(order.seats)}</span>
+                    </div>
+                    <div className={cls.row + ' ' + cls.rowTotal}>
+                        <span className={cls.label}>TOTAL · {order.seats.length} TICKETS</span>
+                        <span className={cls.phoneTotal}>{formatMoney(order.totalCents)}</span>
+                    </div>
+                    <span className={cls.label + ' ' + cls.phoneLabel}>PAYMENT</span>
+                    <div className={cls.phoneMethod}>
+                        <span>On the FakePay demo page</span>
+                        <span className={cls.demo}>No real money</span>
+                    </div>
+                    <p className={cls.text}>Tickets will be sent to {order.email}</p>
+                    <div className={cls.bottom}>
+                        {payButton}
+                        <div className={cls.bottomLinks}>
+                            {cancelButton}
+                            <span className={cls.hint}>Payments are fake, no real money</span>
+                        </div>
+                    </div>
+                </div>
+            </PageContainer>
+        );
+    }
 
     return (
         <PageContainer>
@@ -76,20 +150,9 @@ export default function Checkout({ id }: { id: string }) {
                     <span className={cls.label + ' ' + cls.gap}>TOTAL · {order.seats.length} TICKETS</span>
                     <div className={cls.total}>{formatMoney(order.totalCents)}</div>
 
-                    <Button arrow loading={pay.isPending} disabled={busy} className={cls.pay} onClick={() => pay.mutate({ id })}>
-                        Continue to payment
-                    </Button>
+                    {payButton}
 
-                    <div className={cls.links}>
-                        <button
-                            type="button"
-                            className={cls.link}
-                            disabled={busy}
-                            onClick={() => cancel.mutate(id, { onSuccess: () => router.push('/my-tickets') })}
-                        >
-                            Cancel order
-                        </button>
-                    </div>
+                    <div className={cls.links}>{cancelButton}</div>
                     <p className={cls.hint}>Demo project: payments are fake, no real money.</p>
                 </div>
             </div>
