@@ -1,6 +1,5 @@
 import type { ForgotValues, LoginValues, RegisterValues, ResetValues } from '@/schemas/auth.schema';
 import type { User } from '@/types/user.types';
-import { mockDelay } from '@/api/mock-delay';
 import { ApiError, get, post } from '@/api/http';
 
 export async function login(values: LoginValues): Promise<User> {
@@ -12,12 +11,12 @@ export async function register({ name, email, password }: RegisterValues): Promi
     return login({ email, password });
 }
 
-export async function forgotPassword(_values: ForgotValues): Promise<void> {
-    await mockDelay();
+export async function forgotPassword({ email }: ForgotValues): Promise<void> {
+    await post('/auth/forgot-password', { email });
 }
 
-export async function resetPassword(_values: ResetValues & { token: string }): Promise<void> {
-    await mockDelay();
+export async function resetPassword({ token, password }: ResetValues & { token: string }): Promise<User> {
+    return post<User>('/auth/reset-password', { token, password });
 }
 
 export async function logout(): Promise<void> {

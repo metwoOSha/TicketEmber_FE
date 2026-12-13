@@ -43,8 +43,14 @@ export function useForgotPassword() {
 }
 
 export function useResetPassword() {
-    const router = useRouter();
-    return useMutation({ mutationFn: resetPassword, onSuccess: () => router.push('/') });
+    const setUser = useAuthStore((s) => s.setUser);
+    return useMutation({
+        mutationFn: resetPassword,
+        onSuccess: (user) => {
+            setUser(user);
+            window.location.assign('/');
+        },
+    });
 }
 
 export function useLogout() {
