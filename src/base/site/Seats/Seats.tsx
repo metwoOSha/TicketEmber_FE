@@ -100,7 +100,7 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     const conflictMessage = createOrder.error instanceof ApiError && createOrder.error.status === 409 ? createOrder.error.message : null;
 
     const fit = Math.min(space.width / hallWidth(layout), space.height / hallHeight(layout));
-    const fitZoom = space.width ? Math.min(MAX_FIT_ZOOM, Math.max(space.width < 700 ? 0.8 : 0.4, Math.floor(fit * 20) / 20)) : 1;
+    const fitZoom = space.width ? Math.min(MAX_FIT_ZOOM, Math.max(0.4, Math.floor(fit * 20) / 20)) : 1;
     const needsZoom = space.width > 0 && fit < 1;
     const currentZoom = zoom ?? fitZoom;
     const total = layout.rows.reduce((n, r) => n + r.seats.length, 0);

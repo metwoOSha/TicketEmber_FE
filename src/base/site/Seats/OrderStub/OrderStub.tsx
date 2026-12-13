@@ -25,7 +25,7 @@ export default function OrderStub({ movieTitle, startsAt, hall, groups, totalCen
     const empty = groups.length === 0;
 
     return (
-        <aside className={cls.stub}>
+        <aside className={cls.stub} data-bottom-bar>
             <div className={cls.top}>
                 <div className={cls.holo} />
                 <span className={cls.label}>ADMIT</span>

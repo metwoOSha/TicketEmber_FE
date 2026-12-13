@@ -124,6 +124,158 @@
     color: var(--color-text-muted);
 }
 
+.phone {
+    display: flex;
+    flex-direction: column;
+}
+
+.hold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border: 1px solid rgb(255 193 90 / 0.45);
+    border-radius: var(--radius-button);
+    background: rgb(255 193 90 / 0.06);
+    font-size: var(--text-small);
+}
+
+.holdClock {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--color-warning);
+    font-variant-numeric: tabular-nums;
+}
+
+.head {
+    display: flex;
+    flex-direction: column;
+    margin-top: 22px;
+}
+
+.headTitle {
+    margin-top: 2px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+}
+
+.film {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+}
+
+.thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: 60px;
+    height: 90px;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.filmInfo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.filmName {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.filmWhen {
+    margin-top: 2px;
+    font-size: var(--text-small);
+    color: var(--color-text-secondary);
+}
+
+.filmHall {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-seat);
+}
+
+.rowLabel {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+}
+
+.rowTotal {
+    padding: 18px 0;
+}
+
+.phoneTotal {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.phoneLabel {
+    margin-top: 20px;
+}
+
+.phoneMethod {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 15px;
+}
+
+.bottom {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    padding: 14px 16px 22px;
+    border-top: 1px solid rgb(244 241 234 / 0.14);
+    background: rgb(12 12 18 / 0.96);
+}
+
+.bottom .pay {
+    width: 100%;
+}
+
+.bottomLinks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: 12px;
+    font-size: var(--text-small);
+}
+
+.bottomLinks .hint {
+    margin-top: 0;
+    font-size: 12px;
+}
+
 @media (max-width: 1100px) {
     .grid {
         gap: var(--space-7);

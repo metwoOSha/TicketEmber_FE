@@ -49,8 +49,6 @@
     gap: 8px;
     align-items: safe center;
     margin-top: var(--space-6);
-    transform-origin: top center;
-    transition: transform 0.5s var(--ease-out);
 }
 
 .row {

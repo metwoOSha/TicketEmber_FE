@@ -8,8 +8,8 @@ export function useMovies(date: string) {
     return useQuery({ queryKey: ['movies', date], queryFn: () => getMovies(date) });
 }
 
-export function useMovie(id: string) {
-    return useQuery({ queryKey: ['movie', id], queryFn: () => getMovie(id) });
+export function useMovie(id: string, enabled = true) {
+    return useQuery({ queryKey: ['movie', id], queryFn: () => getMovie(id), enabled: enabled && !!id });
 }
 
 export function useMovieSessions(movieId: string) {
