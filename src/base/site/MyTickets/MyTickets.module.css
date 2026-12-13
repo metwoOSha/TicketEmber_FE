@@ -101,7 +101,6 @@
     color: var(--color-text);
 }
 
-
 .moreLabel {
     display: block;
     margin-bottom: var(--space-2);
@@ -124,4 +123,26 @@
 
 .moreLink:hover {
     color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+    .more {
+        gap: var(--space-3);
+    }
+
+    .moreTitle {
+        font-size: 20px;
+        line-height: 1.1;
+    }
+
+    .moreLink {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-3);
+        margin-top: 18px;
+    }
 }
