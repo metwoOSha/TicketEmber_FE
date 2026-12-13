@@ -65,7 +65,6 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 44px;
-    animation: swap 0.6s var(--ease-out);
 }
 
 .head {
@@ -151,7 +150,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: swap 0.6s var(--ease-out);
 }
 
 .qr {
@@ -230,13 +228,6 @@
     }
 }
 
-@keyframes swap {
-    from {
-        opacity: 0;
-        transform: translateX(16px);
-    }
-}
-
 @media (max-width: 800px) {
     .ticket {
         flex-direction: column;
@@ -262,9 +253,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .shadow,
-    .main,
-    .qrSide {
+    .shadow {
         animation: none;
     }
 }
