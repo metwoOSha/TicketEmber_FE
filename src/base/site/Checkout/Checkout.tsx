@@ -105,7 +105,7 @@ export default function Checkout({ id }: { id: string }) {
                         <span className={cls.demo}>No real money</span>
                     </div>
                     <p className={cls.text}>Tickets will be sent to {order.email}</p>
-                    <div className={cls.bottom}>
+                    <div className={cls.bottom} data-bottom-bar>
                         {payButton}
                         <div className={cls.bottomLinks}>
                             {cancelButton}

@@ -14,3 +14,19 @@
     z-index: 3;
     min-height: var(--screen-h);
 }
+
+.layout:has([data-bottom-bar]) .main {
+    z-index: 4;
+}
+
+@media (max-width: 1099px) {
+    .layout:has([data-bottom-bar]) {
+        padding-bottom: 140px;
+    }
+}
+
+@media (max-width: 767px) {
+    .layout:has([data-bottom-bar]) {
+        padding-bottom: 180px;
+    }
+}
