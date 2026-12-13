@@ -11,27 +11,25 @@ function safeNext(next: string | null) {
 }
 
 export function useLogin() {
-    const router = useRouter();
     const next = safeNext(useSearchParams().get('next'));
     const setUser = useAuthStore((s) => s.setUser);
     return useMutation({
         mutationFn: login,
         onSuccess: (user) => {
             setUser(user);
-            router.push(next);
+            window.location.assign(next);
         },
     });
 }
 
 export function useRegister() {
-    const router = useRouter();
     const next = safeNext(useSearchParams().get('next'));
     const setUser = useAuthStore((s) => s.setUser);
     return useMutation({
         mutationFn: register,
         onSuccess: (user) => {
             setUser(user);
-            router.push(next);
+            window.location.assign(next);
         },
     });
 }

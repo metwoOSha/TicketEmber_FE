@@ -11,14 +11,13 @@ type Props = {
     hall: string;
     groups: SeatGroup[];
     totalCents: number;
-    guest: boolean;
     loading: boolean;
     onRemove: (seat: string) => void;
     onContinue: () => void;
 };
 
 /** Ticket-shaped summary of the picked seats, on the right of the seat map. */
-export default function OrderStub({ movieTitle, startsAt, hall, groups, totalCents, guest, loading, onRemove, onContinue }: Props) {
+export default function OrderStub({ movieTitle, startsAt, hall, groups, totalCents, loading, onRemove, onContinue }: Props) {
     // "Today · 24 Nov" or "Wed 25 Nov" -> two lines
     const [dayTop, dayBottom] = formatDay(startsAt).includes(' · ')
         ? formatDay(startsAt).split(' · ')
@@ -79,13 +78,9 @@ export default function OrderStub({ movieTitle, startsAt, hall, groups, totalCen
                     <span className={cls.totalValue}>{formatMoney(totalCents)}</span>
                 </div>
                 <Button arrow disabled={empty} loading={loading} onClick={onContinue} className={cls.cta}>
-                    {guest ? 'Log in to continue' : 'Continue'}
+                    Continue
                 </Button>
-                <p className={cls.note}>
-                    {guest
-                        ? `Log in first, then press Continue. Seats are held for ${HOLD_MINUTES} min from then`
-                        : `The order is created and seats are held for ${HOLD_MINUTES} min when you continue`}
-                </p>
+                <p className={cls.note}>The order is created and seats are held for {HOLD_MINUTES} min when you continue</p>
             </div>
         </aside>
     );

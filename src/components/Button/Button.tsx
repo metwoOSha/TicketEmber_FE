@@ -27,11 +27,12 @@ export default function Button({
     type = 'button',
     ...rest
 }: Props) {
-    const classes = clsx(cls.btn, cls[variant], size !== 'lg' && cls[size], loading && cls.loading, className);
+    const classes = clsx(cls.btn, cls[variant], size !== 'lg' && cls[size], loading && cls.loading, !arrow && cls.solo, className);
     const content = (
         <>
-            {children}
+            <span className={cls.label}>{children}</span>
             {arrow && <span className={cls.arrow}>→</span>}
+            {loading && <span className={cls.spinner} aria-hidden="true" />}
         </>
     );
 
@@ -44,7 +45,7 @@ export default function Button({
     }
 
     return (
-        <button type={type} className={classes} disabled={disabled || loading} {...rest}>
+        <button type={type} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
             {content}
         </button>
     );

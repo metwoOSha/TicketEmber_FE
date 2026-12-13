@@ -7,17 +7,14 @@ import Button from '@/components/Button/Button';
 import Input from '@/components/Input/Input';
 import { useLogin } from '@/hooks/useAuth';
 import { type LoginValues, loginSchema } from '@/schemas/auth.schema';
-import { useBookingStore } from '@/store/booking.store';
 import cls from './Auth.module.css';
 import AuthTabs from './AuthTabs';
-import HoldNotice from './HoldNotice';
 
 function loginError(error: Error) {
     return error instanceof ApiError && error.status === 401 ? 'Wrong email or password' : error.message;
 }
 
 export default function LoginForm() {
-    const hasHold = useBookingStore((s) => !!s.selection);
     const { mutate, isPending, error } = useLogin();
     const {
         register,
@@ -27,7 +24,6 @@ export default function LoginForm() {
 
     return (
         <form className={cls.form} onSubmit={handleSubmit((values) => mutate(values))} noValidate>
-            <HoldNotice />
             <AuthTabs active="/login" />
             <div className={cls.fields}>
                 <Input label="EMAIL" type="email" placeholder="you@example.com" error={errors.email?.message} {...register('email')} />
@@ -41,7 +37,7 @@ export default function LoginForm() {
             </div>
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
-                    {hasHold ? 'Log in and continue' : 'Log in'}
+                    Log in
                 </Button>
                 {error && (
                     <p className={cls.error} role="alert">

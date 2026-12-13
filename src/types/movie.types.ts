@@ -26,7 +26,7 @@ export type Movie = {
     tint: [string, string];
 };
 
-export type MovieWithSessions = Movie & { sessions: Session[] };
+export type MovieWithSessions = Movie & { sessions: Session[]; sessionsDate: string | null };
 
 export type CastMember = { name: string; role: string; profilePath: string | null };
 

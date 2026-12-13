@@ -1,15 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PageContainer from '@/components/PageContainer/PageContainer';
 import Notice from '@/components/Notice/Notice';
 import { ApiError } from '@/api/http';
 import { useCancelOrder, useCreateOrder, useOrders, useUnpaidOrder } from '@/hooks/useOrders';
 import { useSeatMap } from '@/hooks/useSeats';
-import { useAuthStore } from '@/store/auth.store';
-import { useBookingStore } from '@/store/booking.store';
 import { formatDay, formatTime } from '@/utils/format';
 import { MAX_FIT_ZOOM, MAX_SEATS, SEAT_MAP_EXTRA, STUB_BAR, hallHeight, hallWidth } from '@/utils/hall';
 import OrderStub, { type SeatGroup } from './OrderStub/OrderStub';
@@ -21,14 +19,9 @@ import ZoomControls from './ZoomControls/ZoomControls';
 import cls from './Seats.module.css';
 
 export default function Seats({ sessionId }: { sessionId: string }) {
-    const router = useRouter();
-    const user = useAuthStore((s) => s.user);
-    const guest = !user;
-    const setSelection = useBookingStore((s) => s.setSelection);
-
     const { data: map, isPending } = useSeatMap(sessionId);
-    const { data: unpaid } = useUnpaidOrder(!guest);
-    const { data: orders } = useOrders(!guest);
+    const { data: unpaid } = useUnpaidOrder();
+    const { data: orders } = useOrders();
     const createOrder = useCreateOrder();
     const cancelOrder = useCancelOrder();
 
@@ -70,20 +63,13 @@ export default function Seats({ sessionId }: { sessionId: string }) {
         if (!map) return;
         const prev = knownTaken.current;
         knownTaken.current = new Set(map.taken);
-        if (!prev) {
-            const held = useBookingStore.getState().selection;
-            if (held?.sessionId !== sessionId) return;
-            const free = held.seats.filter((id) => !map.taken.includes(id) && id in map.seatIds);
-            setSelected(free);
-            if (free.length < held.seats.length) setLiveCount(held.seats.length - free.length);
-            return;
-        }
+        if (!prev) return;
         const fresh = map.taken.filter((id) => !prev.has(id));
         if (fresh.length) {
             setLiveCount((n) => n + fresh.length);
             setSelected((s) => s.filter((id) => !fresh.includes(id)));
         }
-    }, [map, sessionId]);
+    }, [map]);
 
     if (isPending) {
         return (
@@ -133,13 +119,6 @@ export default function Seats({ sessionId }: { sessionId: string }) {
     };
 
     const onContinue = () => {
-        const next = { sessionId, movieTitle: map.movieTitle, startsAt: map.startsAt, seats: selected };
-        if (guest) {
-            setSelection(next);
-            router.push(`/login?next=${encodeURIComponent(`/seats/${sessionId}`)}`);
-            return;
-        }
-        setSelection(null);
         createOrder.mutate({ sessionId, seatIds: selected.map((id) => map.seatIds[id]) });
     };
 
@@ -199,7 +178,6 @@ export default function Seats({ sessionId }: { sessionId: string }) {
                     hall={map.hall}
                     groups={groups}
                     totalCents={totalCents}
-                    guest={guest}
                     loading={createOrder.isPending}
                     onRemove={toggle}
                     onContinue={onContinue}
