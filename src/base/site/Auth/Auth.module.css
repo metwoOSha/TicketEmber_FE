@@ -33,8 +33,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-5);
+}
+
+.actions > a:last-child {
+    margin-left: auto;
 }
 
 .actions > :first-child {
@@ -60,8 +63,25 @@
 }
 
 .error {
-    font-size: var(--text-small);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
     color: var(--color-danger);
+}
+
+.error::before {
+    content: '!';
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .icon {

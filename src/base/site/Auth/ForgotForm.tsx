@@ -22,11 +22,15 @@ export default function ForgotForm() {
         <form className={cls.form} onSubmit={handleSubmit((values) => mutate(values))} noValidate>
             <AuthHeading title="Forgot password?" lead="Enter your email and we'll send a link to set a new password." />
             <Input label="EMAIL" type="email" placeholder="you@example.com" error={errors.email?.message} {...register('email')} />
-            {error && <p className={cls.error}>{error.message}</p>}
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
                     Send link
                 </Button>
+                {error && (
+                    <p className={cls.error} role="alert">
+                        {error.message}
+                    </p>
+                )}
                 <NavLink href="/login" className={cls.small}>
                     ← Back to log in
                 </NavLink>
