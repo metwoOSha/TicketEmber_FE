@@ -6,13 +6,10 @@ import Button from '@/components/Button/Button';
 import Input from '@/components/Input/Input';
 import { useRegister } from '@/hooks/useAuth';
 import { type RegisterValues, registerSchema } from '@/schemas/auth.schema';
-import { useBookingStore } from '@/store/booking.store';
 import cls from './Auth.module.css';
 import AuthTabs from './AuthTabs';
-import HoldNotice from './HoldNotice';
 
 export default function RegisterForm() {
-    const hasHold = useBookingStore((s) => !!s.selection);
     const { mutate, isPending, error } = useRegister();
     const {
         register,
@@ -22,7 +19,6 @@ export default function RegisterForm() {
 
     return (
         <form className={cls.form} onSubmit={handleSubmit((values) => mutate(values))} noValidate>
-            <HoldNotice />
             <AuthTabs active="/register" />
             <div className={cls.fields}>
                 <Input label="NAME" placeholder="Your name" error={errors.name?.message} {...register('name')} />
@@ -44,7 +40,7 @@ export default function RegisterForm() {
             </div>
             <div className={cls.actions}>
                 <Button type="submit" arrow loading={isPending}>
-                    {hasHold ? 'Create account and continue' : 'Create account'}
+                    Create account
                 </Button>
                 {error && (
                     <p className={cls.error} role="alert">
