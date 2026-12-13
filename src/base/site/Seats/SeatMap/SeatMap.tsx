@@ -35,7 +35,7 @@ export default function SeatMap({ layout, taken, owned, selected, flashing, zoom
             />
             <span className={cls.screenLabel}>SCREEN</span>
 
-            <div className={cls.grid} style={{ transform: `scale(${zoom})`, marginBottom: `${(zoom - 1) * layout.rows.length * 38}px` }}>
+            <div className={cls.grid} style={{ zoom }}>
                 {layout.rows.map((row, rowIndex) => {
                     return (
                         <div key={row.name} className={cls.row} style={{ animationDelay: `${0.35 + rowIndex * 0.04}s` }}>
