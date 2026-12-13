@@ -19,9 +19,16 @@ export default function Input({ label, error, className, ref, id, ...rest }: Pro
 
     return (
         <div className={clsx(cls.field, className)}>
-            <label htmlFor={inputId} className={cls.label}>
-                {label}
-            </label>
+            <div className={cls.top}>
+                <label htmlFor={inputId} className={cls.label}>
+                    {label}
+                </label>
+                {error && (
+                    <span id={errorId} className={cls.error}>
+                        {error}
+                    </span>
+                )}
+            </div>
             <input
                 ref={ref}
                 id={inputId}
@@ -30,11 +37,6 @@ export default function Input({ label, error, className, ref, id, ...rest }: Pro
                 aria-describedby={error ? errorId : undefined}
                 {...rest}
             />
-            {error && (
-                <span id={errorId} className={cls.error}>
-                    {error}
-                </span>
-            )}
         </div>
     );
 }

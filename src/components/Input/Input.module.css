@@ -4,6 +4,13 @@
     gap: 2px;
 }
 
+.top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
 .label {
     font-size: 12px;
     letter-spacing: 0.2em;
@@ -37,7 +44,16 @@
 }
 
 .error {
-    margin-top: var(--space-1);
     font-size: var(--text-small);
+    text-align: right;
     color: var(--color-danger);
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    box-shadow: inset 0 0 0 100px var(--color-page);
+    transition: background-color 9999s;
 }
